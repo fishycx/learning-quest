@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#f8f3e9" />
-<meta name="description" content="FIT QUEST：169cm / 86.5kg 的 12 周轻减脂计划，每天下班后 30 分钟，低冲击、可执行、可打卡。" />
-<title>FIT QUEST · 12 周轻减脂</title>
+<meta name="description" content="FIT QUEST：169cm / 86.5kg / 35岁男 / 久坐 / 下楼梯膝痛的 12 周膝盖友好减脂计划，每天下班后 30 分钟。" />
+<title>FIT QUEST · 12 周膝盖友好减脂</title>
 <style>
   :root{
     --paper:#f8f3e9; --card:#fffdf8; --ink:#1d2b27; --muted:#6c7770; --dim:#9a9588;
@@ -61,11 +61,19 @@
   .bc-grid div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:9px 10px}
   .bc-grid b{display:block;font-size:16px;line-height:1.2}
   .bc-grid small{display:block;font-size:8.5px;color:#a9c4b7;margin-top:2px}
-  .bc-note{margin:14px 0 0;font-size:9px;line-height:1.7;color:#9db8ab}
+  .bc-note{margin:14px 0 0;font-size:9.5px;line-height:1.75;color:#c2d5c9}
   .safety{margin:6px 0 26px;padding:16px 18px;border:1px solid #e6d4b4;background:#f4ead8;border-radius:15px;color:#6f522d}
   .safety b{color:#513c21}
   .safety p{margin:4px 0 0;font-size:11.5px;line-height:1.8}
   .safety ul{margin:8px 0 0;padding-left:18px;font-size:11.5px;line-height:1.8}
+  .safety.knee{background:#f8e5dc;border-color:#e7c2b3;color:#6d3d2e}
+  .safety.knee b{color:#563024}
+  .estimate{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:0 0 10px}
+  .estimate div{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:10px 11px}
+  .estimate span{display:block;font-size:8px;color:var(--dim);letter-spacing:.04em}
+  .estimate b{display:block;font-size:16px;line-height:1.25;margin-top:2px;color:var(--teal)}
+  .estimate small{display:block;font-size:8px;color:var(--dim);margin-top:1px}
+  .estimate-note{font-size:10px;line-height:1.75;color:var(--muted);margin:0 0 14px}
   .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:32px 0 12px}
   .section-head h2{margin:0;font-size:26px;letter-spacing:-.03em}
   .section-head p{margin:0;font-size:10.5px;color:var(--dim);max-width:500px;text-align:right}
@@ -147,7 +155,7 @@
   .bottom-rule p{margin:4px 0 0;font-size:10.5px;color:#4f665b;line-height:1.7}
   footer{margin-top:30px;padding:18px 0 32px;border-top:1px solid var(--line);font-size:9px;color:var(--dim);line-height:1.8}
   footer b{color:var(--muted);font-family:var(--mono);letter-spacing:.08em}
-  @media(max-width:900px){.hero{grid-template-columns:1fr}.body-card{max-width:520px}.today-card{grid-template-columns:1fr}.food{grid-template-columns:1fr}.phases{grid-template-columns:1fr}.week-grid{grid-template-columns:repeat(4,1fr)}.rules{grid-template-columns:1fr 1fr}.section-head p{text-align:left}}
+  @media(max-width:900px){.hero{grid-template-columns:1fr}.body-card{max-width:520px}.today-card{grid-template-columns:1fr}.food{grid-template-columns:1fr}.phases{grid-template-columns:1fr}.week-grid{grid-template-columns:repeat(4,1fr)}.rules{grid-template-columns:1fr 1fr}.estimate{grid-template-columns:1fr 1fr}.section-head p{text-align:left}}
   @media(max-width:600px){.wrap{padding:0 14px}header{padding:15px 0}nav{display:none}.hero{padding-top:20px}h1{font-size:clamp(38px,11vw,52px)}.today-card{padding:15px}.timer{font-size:38px}.week-grid{grid-template-columns:1fr 1fr}.rules{grid-template-columns:1fr}.week-row{grid-template-columns:36px repeat(5,1fr)}.sess b{font-size:7px}.sess small{font-size:6.5px}.plate{width:180px;height:180px}.weight-table th:nth-child(3),.weight-table td:nth-child(3){display:none}.bottom-rules{grid-template-columns:1fr}}
   @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
@@ -169,7 +177,7 @@
       <div>
         <span class="eyebrow"><i></i> 12-WEEK FAT-LOSS QUEST</span>
         <h1>不靠狠，<br>靠每天<span>30 分钟</span>。</h1>
-        <p>169cm · 86.5kg · BMI 30.3。目标不是一周暴瘦，是 <b>12 周减 6–8kg</b>，把运动变成下班后的固定节目。<br>每天 30 分钟，低冲击，先保护膝盖和腰，再谈速度。</p>
+        <p>169cm · 86.5kg · BMI 30.3 · 35岁 · 男 · 久坐。目标不是一周暴瘦，是 <b>12 周减 6–8kg</b>，把运动变成下班后的固定节目。<br>膝盖友好版：不跑、不跳、不深蹲；每天 30 分钟，先保护膝盖，再谈速度。</p>
         <div class="actions">
           <a class="btn coral" href="#today">看今天练什么 →</a>
           <a class="btn ghost" href="#safety">先读安全提示</a>
@@ -185,7 +193,7 @@
           <div><b>30 min</b><small>每天下班后</small></div>
           <div><b>12 weeks</b><small>3 个阶段 / 60 次训练</small></div>
         </div>
-        <p class="bc-note">BMI 只是筛查工具，不是诊断。BMI 30+ 建议先查血压、血糖、血脂、尿酸、肝功能和关节情况，再开始。</p>
+        <p class="bc-note">35岁 · 男 · 久坐 · 下楼梯膝痛。BMI 只是筛查工具，不是诊断。建议先查血压、血糖、血脂、尿酸、肝功能和膝关节，再开始。</p>
       </aside>
     </section>
 
@@ -200,14 +208,26 @@
       </ul>
     </section>
 
+    <section class="safety knee">
+      <b>🦵 你提到“下楼梯膝盖有一点点疼”：先把它当成信号</b>
+      <p>下楼梯疼常见于髌股关节、髌腱或股四头肌力量不足，也可能是半月板或早期骨关节炎。先看<b>骨科 / 运动医学科 / 康复科</b>，不要靠忍痛硬练来判断。</p>
+      <ul>
+        <li>如果膝盖有<b>肿胀、卡住、打软腿、夜间痛、外伤后痛</b>，尽快就医，不要先做这套计划。</li>
+        <li>下楼梯扶扶手，一步一步走，不跨两级；能坐电梯就坐电梯，不把爬楼当训练。</li>
+        <li>训练时疼痛不超过 <b>3/10</b>，练完 24 小时内能恢复；如果加重，减量或换动作。</li>
+        <li>先练无痛范围的<b>臀桥、直腿抬高、坐姿伸膝、浅靠墙静蹲、弹力带侧向走</b>；避免深蹲、弓步、跑跳、爬楼机。</li>
+      </ul>
+      <p style="margin-top:8px"><b>先练这 5 个动作（每周 2 次，无痛范围）：</b>臀桥 12–15 次 · 直腿抬高 10 次/侧 · 坐姿伸膝 12–15 次 · 浅靠墙静蹲 20–30 秒。</p>
+    </section>
+
     <div class="section-head">
       <div><span class="kicker">THE ROADMAP</span><h2>12 周，分三段走</h2></div>
       <p>每周 5 次 30 分钟 + 2 天恢复。<br>目标速度：0.4–0.8kg / 周。</p>
     </div>
     <div class="phases">
-      <div class="phase"><span>W1–W4</span><h3>先建立习惯</h3><p>快走 + 2 次力量。不追求强度，只追求“下班后能开始”。步数从 5k 到 7k。</p></div>
-      <div class="phase"><span>W5–W8</span><h3>加一点量</h3><p>快走变快一点，力量加到 3 轮。每天 30 分钟不变，但动作更稳。步数 7k–9k。</p></div>
-      <div class="phase"><span>W9–W12</span><h3>巩固，不复胖</h3><p>3 次力量 + 2 次有氧，步数 9k–10k。开始练习“聚餐后第二天怎么回到正轨”。</p></div>
+      <div class="phase"><span>W1–W4</span><h3>先建立习惯</h3><p>平地快走 + 2 次膝盖友好力量。不深蹲、不跑跳；步数从 5k 到 7k。</p></div>
+      <div class="phase"><span>W5–W8</span><h3>加一点量</h3><p>快走稍快或单车高座位；力量加到 3 轮。膝痛稳定后，才加 10cm 低台阶。步数 7k–9k。</p></div>
+      <div class="phase"><span>W9–W12</span><h3>巩固，不复胖</h3><p>3 次膝盖友好力量 + 2 次低冲击有氧；仍然不跑跳。步数 9k–10k，练习聚餐后回到正轨。</p></div>
     </div>
 
     <div class="section-head" id="today">
@@ -246,8 +266,15 @@
 
     <div class="section-head" id="food">
       <div><span class="kicker">EAT SIMPLER</span><h2>吃法：不用算到每一卡</h2></div>
-      <p>不给你固定热量，因为还缺年龄、性别和病史。<br>先用盘子法，2 周后看体重趋势再调。</p>
+      <p>按 35 岁男性、86.5kg、久坐 + 每天 30 分钟估算。<br>如果有肾病、糖尿病、痛风或在服药，先让医生/营养师调整。</p>
     </div>
+    <div class="estimate">
+      <div><span>基础代谢 BMR</span><b>≈ 1,750</b><small>kcal / 天</small></div>
+      <div><span>维持体重</span><b>2,100–2,300</b><small>kcal / 天</small></div>
+      <div><span>起步目标</span><b>1,700–1,900</b><small>kcal / 天</small></div>
+      <div><span>蛋白质</span><b>110–130</b><small>g / 天</small></div>
+    </div>
+    <p class="estimate-note">这是估算，不是处方。前 2 周先按这个范围吃，观察周平均体重：每周降 0.4–0.8kg 就继续；降太快、太饿、没力气，加 100–200 kcal；连续 2 周不动，先加步数或减 100–200 kcal。不要低于 1,500 kcal。</p>
     <div class="food">
       <div class="plate-card">
         <div class="plate"><div class="plate-label">½ 蔬菜<br>¼ 蛋白<br>¼ 主食</div></div>
@@ -286,6 +313,7 @@
           <tbody id="weightBody"></tbody>
         </table>
         <p class="weight-summary" id="weightSummary"></p>
+        <p class="weight-summary" style="margin-top:4px">80kg 是第一阶段，不是终点；12 周后复测体重、腰围和膝痛，再定下一阶段。体重每下降一点，膝盖的日常负担也会跟着下降。</p>
       </div>
     </div>
 
@@ -312,13 +340,13 @@
   const TODAY_MID = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
 
   const PLAN = [
-    { day: "周一", short: "MON", title: "快走 30 分钟", type: "walk", desc: "下班后快走 30 分钟，走到微微出汗、还能说话但不能唱歌的程度。", detail: "5 分钟慢走热身 → 20 分钟稍快走 → 5 分钟慢走放松。膝盖不舒服就改成单车或游泳。", rpe: "RPE 5/10" },
-    { day: "周二", short: "TUE", title: "25 分钟力量 + 5 分钟拉伸", type: "strength", desc: "椅子深蹲、墙壁俯卧撑、臀桥、死虫、弹力带划船，3 轮。", detail: "每个动作 10–12 次，动作慢，组间休息 60 秒。做完拉伸大腿前侧、臀部和胸肩。", rpe: "RPE 6/10" },
-    { day: "周三", short: "WED", title: "30 分钟低冲击有氧", type: "cardio", desc: "快走、单车、游泳、跟练低冲击舞蹈任选；不要跳跃。", detail: "保持能说短句的强度。如果下班很累，走 20 分钟也算完成最低版。", rpe: "RPE 5/10" },
-    { day: "周四", short: "THU", title: "25 分钟力量 + 5 分钟拉伸", type: "strength", desc: "同周二，但把动作做得更稳，或者每个动作多加 2 次。", detail: "椅子深蹲、墙壁俯卧撑、臀桥、死虫、弹力带划船。力量训练是保住肌肉的关键。", rpe: "RPE 6/10" },
-    { day: "周五", short: "FRI", title: "30 分钟轻松有氧", type: "cardio", desc: "选一个你愿意周末继续做的：快走、骑车、游泳、跳舞。", detail: "不追求大汗。能坚持到下周，比今天练狠更重要。", rpe: "RPE 4–5/10" },
-    { day: "周六", short: "SAT", title: "散步 30 分钟（可选）", type: "optional", desc: "买菜、逛公园、和朋友散步都算。不是训练日，是活动日。", detail: "如果这周很累，直接休息；不要用周六补前几天的课。", rpe: "轻松" },
-    { day: "周日", short: "SUN", title: "休息 / 10 分钟拉伸", type: "rest", desc: "完全休息，或者只做 10 分钟髋、胸、肩的拉伸。", detail: "睡够 7–8 小时。下一周的准备从周日晚上开始。", rpe: "恢复" }
+    { day: "周一", short: "MON", title: "平地快走 30 分钟", type: "walk", desc: "下班后走平路 30 分钟，走到微微出汗、还能说话但不能唱歌。不要走坡道、不要爬楼。", detail: "5 分钟慢走热身 → 20 分钟稍快走 → 5 分钟慢走放松。膝盖不舒服就改成单车（座位调高）或游泳。", rpe: "RPE 5/10" },
+    { day: "周二", short: "TUE", title: "25 分钟膝盖友好力量 + 5 分钟拉伸", type: "strength", desc: "臀桥 12–15、直腿抬高 10/侧、坐姿伸膝 12–15、浅靠墙静蹲 20–30 秒、弹力带侧向走 10 步/侧，3 轮。", detail: "全部在无痛范围做，动作慢，组间休息 60 秒。不要深蹲、弓步；膝盖疼就减少幅度或换成直腿抬高。", rpe: "RPE 5–6/10" },
+    { day: "周三", short: "WED", title: "30 分钟低冲击有氧", type: "cardio", desc: "平地快走、单车（座位调高）、游泳、椭圆机任选；不要跳跃、不要爬楼机。", detail: "保持能说短句的强度。如果下班很累，走 20 分钟也算完成最低版；膝盖不适就改游泳或休息。", rpe: "RPE 5/10" },
+    { day: "周四", short: "THU", title: "25 分钟膝盖友好力量 + 5 分钟拉伸", type: "strength", desc: "同周二，但把动作做得更稳，或每个动作多加 2 次；仍然不深蹲、不弓步。", detail: "臀桥、直腿抬高、坐姿伸膝、浅靠墙静蹲、弹力带侧向走。力量训练是保住肌肉、分担膝盖压力的关键。", rpe: "RPE 5–6/10" },
+    { day: "周五", short: "FRI", title: "30 分钟轻松有氧", type: "cardio", desc: "选一个膝盖愿意接受的：平地快走、骑车、游泳、水中走。", detail: "不追求大汗。能坚持到下周，比今天练狠更重要；下楼梯疼的那天，优先游泳或单车。", rpe: "RPE 4–5/10" },
+    { day: "周六", short: "SAT", title: "平地散步 30 分钟（可选）", type: "optional", desc: "买菜、逛公园、和朋友走平路都算；不要爬山、不要爬楼。", detail: "如果这周很累或膝盖不适，直接休息；不要用周六补前几天的课。", rpe: "轻松" },
+    { day: "周日", short: "SUN", title: "休息 / 10 分钟拉伸", type: "rest", desc: "完全休息，或者只做 10 分钟大腿前侧、臀部、髋部的轻柔拉伸。", detail: "睡够 7–8 小时。下一周的准备从周日晚上开始；膝盖不适就完全休息。", rpe: "恢复" }
   ];
 
   const state = load();
