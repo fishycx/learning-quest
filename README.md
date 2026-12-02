@@ -1,10 +1,11 @@
 # LEARNING QUEST
 
-Three static learning projects in one hub, deployed with GitHub Pages:
+Four static growth projects in one hub, deployed with GitHub Pages:
 
 - [RN QUEST](rn-quest/) — 14 levels of React Native
 - [BLENDER QUEST](blender-quest/) — 15 levels from viewport to game assets
 - [ENGLISH 10×8](english/) — 8-week English communication tracker
+- [FIT QUEST](fitness/) — 12-week low-impact fat-loss plan, 30 minutes a day
 
 Live site: https://fishycx.top/
 

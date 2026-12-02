@@ -1,0 +1,509 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f8f3e9" />
+<meta name="description" content="FIT QUEST：169cm / 86.5kg 的 12 周轻减脂计划，每天下班后 30 分钟，低冲击、可执行、可打卡。" />
+<title>FIT QUEST · 12 周轻减脂</title>
+<style>
+  :root{
+    --paper:#f8f3e9; --card:#fffdf8; --ink:#1d2b27; --muted:#6c7770; --dim:#9a9588;
+    --line:#e2dacb; --teal:#1f5f55; --teal-dark:#173f38; --teal-soft:#e3efe9;
+    --coral:#df7a5e; --coral-soft:#f8e5dc; --gold:#e2b45c; --gold-soft:#f6ecd7;
+    --shadow:0 18px 50px rgba(42,52,40,.10);
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;color:var(--ink);font-family:var(--font);line-height:1.7;
+    background:
+      radial-gradient(900px 500px at 8% -8%, rgba(31,95,85,.10), transparent 62%),
+      radial-gradient(800px 500px at 100% 0%, rgba(223,122,94,.10), transparent 55%),
+      var(--paper);
+    -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal)}
+  button,select,input{font:inherit}
+  button{cursor:pointer}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:14px;padding:20px 0;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:10px}
+  .mark{width:38px;height:38px;border-radius:11px;display:grid;place-items:center;background:var(--teal);color:#f8f3e9;font:800 13px/1 var(--mono);letter-spacing:.04em;box-shadow:0 7px 18px rgba(31,95,85,.22)}
+  .brand b{display:block;font:700 13px/1.1 var(--mono);letter-spacing:.15em}
+  .brand small{display:block;margin-top:3px;font-size:9px;color:var(--dim);letter-spacing:.1em}
+  nav{display:flex;gap:7px;flex-wrap:wrap}
+  nav a{font-size:10px;color:var(--muted);text-decoration:none;border:1px solid var(--line);background:rgba(255,253,248,.65);border-radius:999px;padding:6px 10px}
+  nav a:hover{color:var(--ink);border-color:#c7bdab}
+  .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:28px;align-items:center;padding:30px 0 28px}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font:9px/1.4 var(--mono);letter-spacing:.18em;color:var(--coral);border:1px solid rgba(223,122,94,.3);background:rgba(223,122,94,.06);border-radius:999px;padding:7px 11px}
+  .eyebrow i{width:5px;height:5px;border-radius:50%;background:var(--coral);box-shadow:0 0 9px var(--coral)}
+  h1{margin:19px 0 15px;font-size:clamp(40px,6vw,70px);line-height:1.04;letter-spacing:-.045em;font-weight:800}
+  h1 span{color:var(--coral)}
+  .hero p{margin:0;max-width:590px;color:#5e6b64;font-size:15px;line-height:1.9}
+  .hero p b{color:var(--ink)}
+  .actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+  .btn{border:0;border-radius:11px;padding:12px 17px;font-size:12.5px;font-weight:700;background:var(--teal);color:#f8f3e9;text-decoration:none;display:inline-flex;align-items:center;gap:7px;transition:.16s ease}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 9px 20px rgba(31,95,85,.2)}
+  .btn.coral{background:var(--coral)}
+  .btn.ghost{background:transparent;color:var(--teal);border:1px solid #bfd0c8}
+  .btn.small{padding:8px 11px;font-size:10.5px;border-radius:8px}
+  .body-card{background:linear-gradient(150deg,#1c4f46,#173f38 70%);color:#f6f0e5;border-radius:22px;padding:22px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .body-card::after{content:"";position:absolute;width:210px;height:210px;border-radius:50%;right:-80px;top:-80px;border:1px solid rgba(255,255,255,.15)}
+  .bc-kicker{font:9px/1.4 var(--mono);letter-spacing:.16em;color:#bcd6ca}
+  .bmi-row{display:flex;align-items:flex-end;gap:8px;margin:8px 0 4px}
+  .bmi-row b{font-size:54px;line-height:.95;letter-spacing:-.05em}
+  .bmi-row span{font-size:10px;color:#bcd6ca;padding-bottom:7px}
+  .bmi-tag{display:inline-block;font-size:9px;background:rgba(226,180,92,.18);border:1px solid rgba(226,180,92,.4);color:#f4d79b;border-radius:999px;padding:3px 8px}
+  .bc-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+  .bc-grid div{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:9px 10px}
+  .bc-grid b{display:block;font-size:16px;line-height:1.2}
+  .bc-grid small{display:block;font-size:8.5px;color:#a9c4b7;margin-top:2px}
+  .bc-note{margin:14px 0 0;font-size:9px;line-height:1.7;color:#9db8ab}
+  .safety{margin:6px 0 26px;padding:16px 18px;border:1px solid #e6d4b4;background:#f4ead8;border-radius:15px;color:#6f522d}
+  .safety b{color:#513c21}
+  .safety p{margin:4px 0 0;font-size:11.5px;line-height:1.8}
+  .safety ul{margin:8px 0 0;padding-left:18px;font-size:11.5px;line-height:1.8}
+  .section-head{display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap;margin:32px 0 12px}
+  .section-head h2{margin:0;font-size:26px;letter-spacing:-.03em}
+  .section-head p{margin:0;font-size:10.5px;color:var(--dim);max-width:500px;text-align:right}
+  .kicker{font:9px/1.4 var(--mono);letter-spacing:.17em;color:var(--coral)}
+  .phases{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .phase{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:15px 16px;position:relative}
+  .phase span{font:9px/1.4 var(--mono);letter-spacing:.12em;color:var(--teal);background:var(--teal-soft);padding:3px 7px;border-radius:5px}
+  .phase h3{margin:9px 0 4px;font-size:15px}
+  .phase p{margin:0;font-size:11px;line-height:1.7;color:var(--muted)}
+  .today-card{display:grid;grid-template-columns:1.2fr .8fr;gap:18px;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 10px 30px rgba(40,50,40,.05);margin-top:10px}
+  .today-card .kicker{color:var(--coral)}
+  .today-card h3{margin:7px 0 5px;font-size:27px;letter-spacing:-.03em}
+  .today-card p{margin:0;font-size:12.5px;line-height:1.8;color:var(--muted)}
+  .today-card details{margin-top:10px;font-size:11.5px;color:#4f5c55}
+  .today-card summary{cursor:pointer;color:var(--teal);font-weight:700}
+  .today-card details p{margin:7px 0 0;font-size:11.5px}
+  .timer-box{background:var(--teal-dark);color:#f6f0e5;border-radius:15px;padding:16px;text-align:center;display:flex;flex-direction:column;justify-content:center}
+  .timer{font:700 44px/1 var(--mono);letter-spacing:-.04em}
+  .timer-label{font-size:8.5px;color:#a9c4b7;letter-spacing:.12em;margin-bottom:7px}
+  .timer-actions{display:flex;gap:6px;justify-content:center;margin-top:10px}
+  .timer-actions button{border:0;border-radius:8px;padding:7px 10px;font-size:10px;background:rgba(255,255,255,.13);color:#f6f0e5}
+  .timer-actions button:hover{background:rgba(255,255,255,.22)}
+  .done-btn{margin-top:8px;border:0;border-radius:8px;padding:8px 10px;background:var(--gold);color:#35280f;font-size:10px;font-weight:700}
+  .done-btn:disabled{opacity:.45;cursor:not-allowed}
+  .mini-note{font-size:8.5px;color:#9db8ab;margin:8px 0 0;line-height:1.6}
+  .week-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:7px}
+  .day-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:10px;min-height:118px}
+  .day-card.today{border-color:var(--coral);box-shadow:0 0 0 3px rgba(223,122,94,.08)}
+  .day-card b{font-size:11px;display:block}
+  .day-card small{font-size:8.5px;color:var(--dim);display:block;margin-top:1px}
+  .day-card p{font-size:10px;line-height:1.55;color:var(--muted);margin:8px 0 0}
+  .day-card em{font-style:normal;font-size:8px;color:var(--coral);display:block;margin-top:6px}
+  .food{display:grid;grid-template-columns:.9fr 1.1fr;gap:16px;align-items:start}
+  .plate-card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;text-align:center}
+  .plate{width:210px;height:210px;border-radius:50%;margin:6px auto 12px;background:conic-gradient(#7fae8d 0 50%, #df7a5e 50% 75%, #e2b45c 75% 100%);position:relative;box-shadow:inset 0 0 0 12px #fffdf8,0 10px 28px rgba(40,50,40,.08)}
+  .plate::after{content:"";position:absolute;inset:15%;border-radius:50%;background:var(--paper);border:1px solid var(--line)}
+  .plate-label{position:absolute;inset:0;display:grid;place-items:center;font-size:10px;color:#46534b;z-index:2}
+  .plate-legend{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;font-size:9px;color:var(--muted)}
+  .plate-legend i{width:7px;height:7px;border-radius:2px;display:inline-block;margin-right:3px}
+  .meal-list{display:flex;flex-direction:column;gap:8px}
+  .meal{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:12px 14px}
+  .meal b{font-size:11px;color:var(--teal)}
+  .meal p{margin:3px 0 0;font-size:11.5px;color:var(--muted);line-height:1.7}
+  .rules{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+  .rule{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:11px 12px;font-size:10.5px;color:var(--muted);line-height:1.65}
+  .rule b{display:block;color:var(--ink);font-size:11px;margin-bottom:2px}
+  .track{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-top:10px}
+  .track-head{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center}
+  .track-head b{font-size:14px}
+  .track-head span{font-size:10px;color:var(--muted)}
+  .progress-bar{height:8px;border-radius:99px;background:#ece5d8;overflow:hidden;margin:12px 0 6px}
+  .progress-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),#7fae8d);border-radius:inherit;transition:width .4s ease}
+  .progress-meta{display:flex;justify-content:space-between;font-size:9px;color:var(--dim);margin-bottom:14px}
+  .weeks{display:flex;flex-direction:column;gap:7px}
+  .week-row{display:grid;grid-template-columns:44px repeat(5,1fr);gap:5px;align-items:center}
+  .week-row>span{font:9px/1.4 var(--mono);color:var(--dim)}
+  .sess{position:relative;border:1px solid var(--line);background:#fbf8f1;border-radius:7px;padding:7px 4px;text-align:center;transition:.15s ease}
+  .sess:hover{border-color:#b9ad98}
+  .sess b{display:block;font:700 8px/1.3 var(--mono);color:var(--muted)}
+  .sess small{display:block;font-size:7.5px;color:var(--dim);margin-top:1px}
+  .sess.done{background:var(--teal);border-color:var(--teal)}
+  .sess.done b,.sess.done small{color:#eaf4ec}
+  .sess.done::after{content:"✓";position:absolute;right:3px;top:2px;font-size:7px;color:#d9eddd}
+  .sess.today{box-shadow:0 0 0 2px rgba(223,122,94,.2)}
+  .weight-wrap{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+  .weight-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:baseline}
+  .weight-head b{font-size:14px}
+  .weight-head span{font-size:10px;color:var(--muted)}
+  .weight-table{width:100%;border-collapse:collapse;margin-top:10px;font-size:11px}
+  .weight-table th,.weight-table td{padding:7px 6px;border-bottom:1px solid #eee7da;text-align:left}
+  .weight-table th{font-size:9px;color:var(--dim);font-weight:600}
+  .weight-table input{width:75px;border:1px solid var(--line);background:#fbf8f1;border-radius:6px;padding:5px 7px;font:11px var(--mono);color:var(--ink);outline:none}
+  .weight-table input:focus{border-color:var(--teal);box-shadow:0 0 0 2px rgba(31,95,85,.08)}
+  .weight-summary{margin-top:10px;font-size:10px;color:var(--muted)}
+  .weight-summary b{color:var(--teal)}
+  .bottom-rules{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:18px}
+  .bottom-rule{background:var(--teal-soft);border:1px solid #cfe2d8;border-radius:13px;padding:13px 15px}
+  .bottom-rule b{display:block;font-size:11.5px;color:var(--teal)}
+  .bottom-rule p{margin:4px 0 0;font-size:10.5px;color:#4f665b;line-height:1.7}
+  footer{margin-top:30px;padding:18px 0 32px;border-top:1px solid var(--line);font-size:9px;color:var(--dim);line-height:1.8}
+  footer b{color:var(--muted);font-family:var(--mono);letter-spacing:.08em}
+  @media(max-width:900px){.hero{grid-template-columns:1fr}.body-card{max-width:520px}.today-card{grid-template-columns:1fr}.food{grid-template-columns:1fr}.phases{grid-template-columns:1fr}.week-grid{grid-template-columns:repeat(4,1fr)}.rules{grid-template-columns:1fr 1fr}.section-head p{text-align:left}}
+  @media(max-width:600px){.wrap{padding:0 14px}header{padding:15px 0}nav{display:none}.hero{padding-top:20px}h1{font-size:clamp(38px,11vw,52px)}.today-card{padding:15px}.timer{font-size:38px}.week-grid{grid-template-columns:1fr 1fr}.rules{grid-template-columns:1fr}.week-row{grid-template-columns:36px repeat(5,1fr)}.sess b{font-size:7px}.sess small{font-size:6.5px}.plate{width:180px;height:180px}.weight-table th:nth-child(3),.weight-table td:nth-child(3){display:none}.bottom-rules{grid-template-columns:1fr}}
+  @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="mark">FQ</div>
+      <div><b>FIT QUEST</b><small>12 WEEKS · 30 MIN / DAY</small></div>
+    </div>
+    <nav>
+      <a href="#safety">安全</a><a href="#today">今天</a><a href="#week">周计划</a><a href="#food">吃法</a><a href="#track">打卡</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <span class="eyebrow"><i></i> 12-WEEK FAT-LOSS QUEST</span>
+        <h1>不靠狠，<br>靠每天<span>30 分钟</span>。</h1>
+        <p>169cm · 86.5kg · BMI 30.3。目标不是一周暴瘦，是 <b>12 周减 6–8kg</b>，把运动变成下班后的固定节目。<br>每天 30 分钟，低冲击，先保护膝盖和腰，再谈速度。</p>
+        <div class="actions">
+          <a class="btn coral" href="#today">看今天练什么 →</a>
+          <a class="btn ghost" href="#safety">先读安全提示</a>
+        </div>
+      </div>
+      <aside class="body-card">
+        <div class="bc-kicker">CURRENT SNAPSHOT</div>
+        <div class="bmi-row"><b id="bmiValue">30.3</b><span>BMI</span></div>
+        <span class="bmi-tag" id="bmiTag">肥胖范围 · 建议先体检</span>
+        <div class="bc-grid">
+          <div><b>86.5 kg</b><small>当前体重 / 173 斤</small></div>
+          <div><b>80 kg</b><small>12 周第一阶段目标</small></div>
+          <div><b>30 min</b><small>每天下班后</small></div>
+          <div><b>12 weeks</b><small>3 个阶段 / 60 次训练</small></div>
+        </div>
+        <p class="bc-note">BMI 只是筛查工具，不是诊断。BMI 30+ 建议先查血压、血糖、血脂、尿酸、肝功能和关节情况，再开始。</p>
+      </aside>
+    </section>
+
+    <section class="safety" id="safety">
+      <b>⚠️ 开始前先做一次基础体检（重要）</b>
+      <p>你的 BMI 约 30.3，属于中国成人标准的肥胖范围。不是不能运动，而是要先确认有没有高血压、糖尿病、脂肪肝、高尿酸或膝关节问题。</p>
+      <ul>
+        <li>建议查：血压、空腹血糖 / HbA1c、血脂、尿酸、肝功能、膝关节评估。</li>
+        <li>如果在服用降压药、降糖药或有心脏病史，先问医生适合的运动强度。</li>
+        <li>运动时出现胸痛、眩晕、异常气短、关节剧痛：立即停止并就医。</li>
+        <li>前 2–4 周以快走、单车、游泳为主，避免跑步、跳跃、波比跳。</li>
+      </ul>
+    </section>
+
+    <div class="section-head">
+      <div><span class="kicker">THE ROADMAP</span><h2>12 周，分三段走</h2></div>
+      <p>每周 5 次 30 分钟 + 2 天恢复。<br>目标速度：0.4–0.8kg / 周。</p>
+    </div>
+    <div class="phases">
+      <div class="phase"><span>W1–W4</span><h3>先建立习惯</h3><p>快走 + 2 次力量。不追求强度，只追求“下班后能开始”。步数从 5k 到 7k。</p></div>
+      <div class="phase"><span>W5–W8</span><h3>加一点量</h3><p>快走变快一点，力量加到 3 轮。每天 30 分钟不变，但动作更稳。步数 7k–9k。</p></div>
+      <div class="phase"><span>W9–W12</span><h3>巩固，不复胖</h3><p>3 次力量 + 2 次有氧，步数 9k–10k。开始练习“聚餐后第二天怎么回到正轨”。</p></div>
+    </div>
+
+    <div class="section-head" id="today">
+      <div><span class="kicker">TODAY'S 30 MIN</span><h2>今天练什么</h2></div>
+      <p>不用想，按今天这一格做。<br>最低版 10 分钟也算。</p>
+    </div>
+    <div class="today-card">
+      <div>
+        <div class="kicker" id="todayKicker">TODAY</div>
+        <h3 id="todayTitle">正在加载…</h3>
+        <p id="todayDesc"></p>
+        <details>
+          <summary>展开动作细节</summary>
+          <p id="todayDetail"></p>
+        </details>
+        <p style="margin-top:10px;font-size:10px;color:var(--dim)">练完再吃饭；如果下班很饿，先喝一杯水或吃一小把坚果，别空腹硬练。</p>
+      </div>
+      <div class="timer-box">
+        <div class="timer-label" id="timerLabel">30:00 SESSION</div>
+        <div class="timer" id="timerDisplay">30:00</div>
+        <div class="timer-actions">
+          <button id="timerStart" type="button">开始</button>
+          <button id="timerReset" type="button">重置</button>
+          <button id="timerTen" type="button">10 分钟</button>
+        </div>
+        <button class="done-btn" id="doneToday" type="button">完成今天</button>
+        <p class="mini-note" id="todayNote">完成记录保存在本地浏览器</p>
+      </div>
+    </div>
+
+    <div class="section-head" id="week">
+      <div><span class="kicker">WEEKLY RHYTHM</span><h2>一周怎么排</h2></div>
+      <p>周一–周五各 30 分钟；周六散步可选；周日休息。<br>力量日之间至少隔一天。</p>
+    </div>
+    <div class="week-grid" id="weekGrid"></div>
+
+    <div class="section-head" id="food">
+      <div><span class="kicker">EAT SIMPLER</span><h2>吃法：不用算到每一卡</h2></div>
+      <p>不给你固定热量，因为还缺年龄、性别和病史。<br>先用盘子法，2 周后看体重趋势再调。</p>
+    </div>
+    <div class="food">
+      <div class="plate-card">
+        <div class="plate"><div class="plate-label">½ 蔬菜<br>¼ 蛋白<br>¼ 主食</div></div>
+        <div class="plate-legend"><span><i style="background:#7fae8d"></i>蔬菜 1/2</span><span><i style="background:#df7a5e"></i>蛋白 1/4</span><span><i style="background:#e2b45c"></i>主食 1/4</span></div>
+        <p style="font-size:9.5px;color:var(--dim);line-height:1.6;margin:10px 0 0">每餐再加大拇指大小的健康脂肪：橄榄油、坚果、牛油果。</p>
+      </div>
+      <div class="meal-list">
+        <div class="meal"><b>早餐</b><p>2 个鸡蛋 + 燕麦/全麦面包 + 无糖豆浆或牛奶 + 一份水果。不要只喝咖啡。</p></div>
+        <div class="meal"><b>午餐</b><p>一拳头米饭/杂粮 + 一掌心鸡胸/鱼/牛肉/豆腐 + 两拳头蔬菜。先吃菜和蛋白，再吃主食。</p></div>
+        <div class="meal"><b>晚餐</b><p>一掌心蛋白 + 两拳头蔬菜 + 半拳头主食；下班晚就少一点主食，别用水果代替正餐。</p></div>
+        <div class="meal"><b>饮料 / 加餐</b><p>水、无糖茶、黑咖啡；饿的时候选无糖酸奶、坚果、鸡蛋。奶茶、果汁、酒是液体热量，先停。</p></div>
+      </div>
+    </div>
+    <div class="rules">
+      <div class="rule"><b>每餐有蛋白</b>鸡蛋、鱼、鸡肉、豆腐、无糖酸奶。蛋白够了，才不容易饿。</div>
+      <div class="rule"><b>先停液体热量</b>奶茶、果汁、含糖饮料、酒。只这一项，很多人一周就能掉秤。</div>
+      <div class="rule"><b>不追求零碳水</b>主食减到一拳头，不要断碳；断碳容易暴食和掉头发。</div>
+      <div class="rule"><b>80/20</b>一周 80% 按计划吃，20% 留给聚餐。聚餐后第二天照常吃，不要补偿性节食。</div>
+      <div class="rule"><b>睡 7–8 小时</b>睡不够会提高饥饿感。下班后练完，别立刻刷手机到凌晨。</div>
+      <div class="rule"><b>每周只改一件事</b>先减饮料，再调晚餐，再加步数。不要同一天全改。</div>
+    </div>
+
+    <div class="section-head" id="track">
+      <div><span class="kicker">TRACK THE PROCESS</span><h2>12 周打卡</h2></div>
+      <p>周一–周五各一格，共 60 次。<br>完成 80% 就已经很好。</p>
+    </div>
+    <div class="track">
+      <div class="track-head"><b>训练进度</b><span id="progressText">0 / 60</span></div>
+      <div class="progress-bar"><i id="progressBar"></i></div>
+      <div class="progress-meta"><span>开始：2026-12-07</span><span>结束：2027-02-26</span></div>
+      <div class="weeks" id="weeks"></div>
+      <div class="weight-wrap">
+        <div class="weight-head"><b>每周体重记录</b><span>同一时间：早起、空腹、如厕后</span></div>
+        <table class="weight-table">
+          <thead><tr><th>周</th><th>体重 kg</th><th>腰围 cm</th></tr></thead>
+          <tbody id="weightBody"></tbody>
+        </table>
+        <p class="weight-summary" id="weightSummary"></p>
+      </div>
+    </div>
+
+    <div class="bottom-rules">
+      <div class="bottom-rule"><b>Never miss twice</b><p>漏一天可以，连续漏两天不行。第二天用 10 分钟最低版恢复，不补课。</p></div>
+      <div class="bottom-rule"><b>体重看周平均，不看日波动</b><p>水分、盐、排便都会让体重上下 1–2kg。看 2–4 周趋势，不看某一天。</p></div>
+    </div>
+
+    <footer>
+      <b>FIT QUEST</b> · 12 周轻减脂计划<br>
+      这不是医疗建议。BMI 30+、有高血压/糖尿病/心脏病/关节问题，或正在服药，请先咨询医生或注册营养师。<br>
+      所有打卡与体重记录只保存在你的浏览器 localStorage，不会上传。
+    </footer>
+  </main>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const START = new Date(2026, 11, 7); // 2026-12-07 Monday
+  const WEEKS = 12;
+  const KEY = "fitquest.save.v1";
+  const TODAY = new Date();
+  const TODAY_MID = new Date(TODAY.getFullYear(), TODAY.getMonth(), TODAY.getDate());
+
+  const PLAN = [
+    { day: "周一", short: "MON", title: "快走 30 分钟", type: "walk", desc: "下班后快走 30 分钟，走到微微出汗、还能说话但不能唱歌的程度。", detail: "5 分钟慢走热身 → 20 分钟稍快走 → 5 分钟慢走放松。膝盖不舒服就改成单车或游泳。", rpe: "RPE 5/10" },
+    { day: "周二", short: "TUE", title: "25 分钟力量 + 5 分钟拉伸", type: "strength", desc: "椅子深蹲、墙壁俯卧撑、臀桥、死虫、弹力带划船，3 轮。", detail: "每个动作 10–12 次，动作慢，组间休息 60 秒。做完拉伸大腿前侧、臀部和胸肩。", rpe: "RPE 6/10" },
+    { day: "周三", short: "WED", title: "30 分钟低冲击有氧", type: "cardio", desc: "快走、单车、游泳、跟练低冲击舞蹈任选；不要跳跃。", detail: "保持能说短句的强度。如果下班很累，走 20 分钟也算完成最低版。", rpe: "RPE 5/10" },
+    { day: "周四", short: "THU", title: "25 分钟力量 + 5 分钟拉伸", type: "strength", desc: "同周二，但把动作做得更稳，或者每个动作多加 2 次。", detail: "椅子深蹲、墙壁俯卧撑、臀桥、死虫、弹力带划船。力量训练是保住肌肉的关键。", rpe: "RPE 6/10" },
+    { day: "周五", short: "FRI", title: "30 分钟轻松有氧", type: "cardio", desc: "选一个你愿意周末继续做的：快走、骑车、游泳、跳舞。", detail: "不追求大汗。能坚持到下周，比今天练狠更重要。", rpe: "RPE 4–5/10" },
+    { day: "周六", short: "SAT", title: "散步 30 分钟（可选）", type: "optional", desc: "买菜、逛公园、和朋友散步都算。不是训练日，是活动日。", detail: "如果这周很累，直接休息；不要用周六补前几天的课。", rpe: "轻松" },
+    { day: "周日", short: "SUN", title: "休息 / 10 分钟拉伸", type: "rest", desc: "完全休息，或者只做 10 分钟髋、胸、肩的拉伸。", detail: "睡够 7–8 小时。下一周的准备从周日晚上开始。", rpe: "恢复" }
+  ];
+
+  const state = load();
+
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) throw new Error("no save");
+      const s = JSON.parse(raw);
+      return {
+        sessions: s.sessions && typeof s.sessions === "object" ? s.sessions : {},
+        weights: s.weights && typeof s.weights === "object" ? s.weights : { 0: 86.5 },
+        waist: s.waist && typeof s.waist === "object" ? s.waist : {}
+      };
+    } catch (e) {
+      return { sessions: {}, weights: { 0: 86.5 }, waist: {} };
+    }
+  }
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function ymd(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function md(d) { return (d.getMonth() + 1) + "/" + pad(d.getDate()); }
+  function addDays(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+
+  const WEEK_DATES = Array.from({ length: WEEKS }, (_, w) =>
+    Array.from({ length: 5 }, (_, i) => addDays(START, w * 7 + i))
+  );
+
+  function currentWeekIndex() {
+    const diff = Math.floor((TODAY_MID - START) / 86400000);
+    if (diff < 0) return -1;
+    return Math.min(WEEKS - 1, Math.floor(diff / 7));
+  }
+
+  function todayPlan() {
+    const idx = (TODAY.getDay() + 6) % 7; // Monday = 0
+    return PLAN[idx];
+  }
+
+  function renderToday() {
+    const p = todayPlan();
+    const before = TODAY_MID < START;
+    document.getElementById("todayKicker").textContent = before ? "PREP WEEK · 12/07 开始" : "TODAY · " + p.short;
+    document.getElementById("todayTitle").textContent = before ? "先准备，不急着练狠" : p.title;
+    document.getElementById("todayDesc").textContent = before
+      ? "离开学还有几天。今天只做三件事：量一次体重和腰围、把运动鞋放到门口、选一个下班后能走 30 分钟的路线。"
+      : p.desc;
+    document.getElementById("todayDetail").textContent = before
+      ? "不用提前训练。先确认体检安排；如果有膝盖/腰背不适，先看医生或康复师。"
+      : p.detail;
+    document.getElementById("todayNote").textContent = p.type === "rest"
+      ? "今天是恢复日，不计入 60 次训练"
+      : "完成记录保存在本地浏览器";
+    const btn = document.getElementById("doneToday");
+    const canMark = !before && p.type !== "rest" && TODAY.getDay() >= 1 && TODAY.getDay() <= 5;
+    btn.disabled = !canMark;
+    btn.textContent = canMark ? (state.sessions[ymd(TODAY_MID)] ? "今天已完成 ✓" : "完成今天") : "今天不计入";
+  }
+
+  function renderWeek() {
+    const el = document.getElementById("weekGrid");
+    const todayIdx = (TODAY.getDay() + 6) % 7;
+    el.innerHTML = PLAN.map((p, i) => {
+      const active = i === todayIdx;
+      const tag = p.type === "rest" ? "恢复" : p.type === "optional" ? "可选" : "30 min";
+      return `<div class="day-card ${active ? "today" : ""}">
+        <b>${p.day}</b><small>${p.short}</small>
+        <p>${p.title}</p><em>${active ? "今天 · " : ""}${tag}</em>
+      </div>`;
+    }).join("");
+  }
+
+  function renderWeeks() {
+    const el = document.getElementById("weeks");
+    const currentW = currentWeekIndex();
+    el.innerHTML = WEEK_DATES.map((dates, w) => {
+      const cells = dates.map((d, i) => {
+        const key = ymd(d);
+        const done = Boolean(state.sessions[key]);
+        const isToday = key === ymd(TODAY_MID);
+        return `<button class="sess ${done ? "done" : ""} ${isToday ? "today" : ""}" data-date="${key}" type="button" aria-pressed="${done}">
+          <b>${["一","二","三","四","五"][i]}</b><small>${md(d)}</small>
+        </button>`;
+      }).join("");
+      return `<div class="week-row"><span>W${w + 1}</span>${cells}</div>`;
+    }).join("");
+    el.querySelectorAll("[data-date]").forEach((b) => {
+      b.addEventListener("click", () => {
+        const key = b.dataset.date;
+        if (state.sessions[key]) delete state.sessions[key];
+        else state.sessions[key] = true;
+        save(); renderAll();
+      });
+    });
+  }
+
+  function renderProgress() {
+    const total = Object.keys(state.sessions).length;
+    document.getElementById("progressText").textContent = total + " / 60";
+    document.getElementById("progressBar").style.width = Math.min(100, total / 60 * 100) + "%";
+  }
+
+  function renderWeights() {
+    const body = document.getElementById("weightBody");
+    body.innerHTML = Array.from({ length: 13 }, (_, w) => {
+      const weight = state.weights[w] ?? (w === 0 ? 86.5 : "");
+      const waist = state.waist[w] ?? "";
+      const label = w === 0 ? "起点" : "W" + w;
+      return `<tr><td>${label}</td><td><input type="number" step="0.1" min="40" max="150" data-weight="${w}" value="${weight}" aria-label="${label} 体重"></td><td><input type="number" step="0.5" min="40" max="200" data-waist="${w}" value="${waist}" aria-label="${label} 腰围"></td></tr>`;
+    }).join("");
+    body.querySelectorAll("[data-weight]").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        const w = Number(inp.dataset.weight);
+        const v = parseFloat(inp.value);
+        if (!Number.isFinite(v)) delete state.weights[w];
+        else state.weights[w] = v;
+        save(); renderWeightSummary();
+      });
+    });
+    body.querySelectorAll("[data-waist]").forEach((inp) => {
+      inp.addEventListener("input", () => {
+        const w = Number(inp.dataset.waist);
+        const v = parseFloat(inp.value);
+        if (!Number.isFinite(v)) delete state.waist[w];
+        else state.waist[w] = v;
+        save();
+      });
+    });
+    renderWeightSummary();
+  }
+
+  function renderWeightSummary() {
+    const keys = Object.keys(state.weights).map(Number).filter((n) => Number.isFinite(state.weights[n])).sort((a, b) => a - b);
+    const latestKey = keys.length ? keys[keys.length - 1] : 0;
+    const latest = state.weights[latestKey] ?? 86.5;
+    const start = state.weights[0] ?? 86.5;
+    const lost = start - latest;
+    const bmi = latest / (1.69 * 1.69);
+    document.getElementById("bmiValue").textContent = bmi.toFixed(1);
+    document.getElementById("bmiTag").textContent = bmi >= 28 ? "肥胖范围 · 建议先体检" : bmi >= 24 ? "超重范围 · 继续稳降" : "正常范围 · 保持";
+    const txt = latestKey === 0
+      ? "当前记录：起点 86.5kg。每周固定同一时间称一次，看趋势。"
+      : `最新：W${latestKey} ${latest.toFixed(1)}kg，较起点 ${lost >= 0 ? "−" : "+"}${Math.abs(lost).toFixed(1)}kg，BMI ${bmi.toFixed(1)}。`;
+    document.getElementById("weightSummary").innerHTML = txt + ` <b>目标 80kg</b>，还差 ${Math.max(0, latest - 80).toFixed(1)}kg。`;
+  }
+
+  function renderAll() {
+    renderToday(); renderWeek(); renderWeeks(); renderProgress(); renderWeights();
+  }
+
+  // timer
+  let remaining = 30 * 60;
+  let running = false;
+  let timerId = null;
+  const display = document.getElementById("timerDisplay");
+  const label = document.getElementById("timerLabel");
+  function fmt(s) { return Math.floor(s / 60) + ":" + pad(s % 60); }
+  function paintTimer() { display.textContent = fmt(remaining); label.textContent = (running ? "IN SESSION" : "30:00 SESSION"); }
+  function stopTimer() { running = false; clearInterval(timerId); timerId = null; document.getElementById("timerStart").textContent = "开始"; paintTimer(); }
+  document.getElementById("timerStart").addEventListener("click", () => {
+    if (running) { stopTimer(); return; }
+    running = true;
+    document.getElementById("timerStart").textContent = "暂停";
+    timerId = setInterval(() => {
+      remaining -= 1;
+      if (remaining <= 0) { remaining = 0; paintTimer(); stopTimer(); return; }
+      paintTimer();
+    }, 1000);
+  });
+  document.getElementById("timerReset").addEventListener("click", () => { stopTimer(); remaining = 30 * 60; paintTimer(); });
+  document.getElementById("timerTen").addEventListener("click", () => { stopTimer(); remaining = 10 * 60; paintTimer(); label.textContent = "10:00 MINIMUM"; });
+  document.getElementById("doneToday").addEventListener("click", () => {
+    const p = todayPlan();
+    if (TODAY_MID < START || TODAY.getDay() === 0 || TODAY.getDay() === 6) return;
+    state.sessions[ymd(TODAY_MID)] = true;
+    save(); renderAll();
+  });
+
+  paintTimer();
+  renderAll();
+})();
+</script>
+</body>
+</html>

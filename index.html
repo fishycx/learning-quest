@@ -4,8 +4,8 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0b0f14" />
-<meta name="description" content="LEARNING QUEST：三个学习世界，一个入口。React Native、Blender 与英语 10×8 的闯关与打卡。" />
-<title>LEARNING QUEST · 三个学习世界</title>
+<meta name="description" content="LEARNING QUEST：四个成长世界，一个入口。React Native、Blender、英语 10×8 与 12 周轻减脂的闯关与打卡。" />
+<title>LEARNING QUEST · 四个成长世界</title>
 <style>
   :root{
     --bg:#0b0f14;
@@ -59,7 +59,7 @@
   .stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:26px;padding-top:18px;border-top:1px solid var(--line)}
   .stats b{display:block;font-size:24px;letter-spacing:-.03em}
   .stats span{display:block;margin-top:2px;font-size:9px;color:var(--dim);letter-spacing:.1em}
-  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding:14px 0 40px}
+  .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;padding:14px 0 40px}
   .card{
     --accent:#4aa8ff;
     position:relative;display:flex;flex-direction:column;text-decoration:none;overflow:hidden;
@@ -86,6 +86,7 @@
   .card--rn{--accent:#67c7ff}
   .card--blender{--accent:#ff9a52}
   .card--english{--accent:#76c79a}
+  .card--fitness{--accent:#e59a72}
   .note{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;border:1px dashed rgba(244,241,234,.16);border-radius:14px;background:rgba(244,241,234,.025);color:#87928c;font-size:11px;line-height:1.8;margin:0 0 44px}
   .note b{color:#cfd8d2}
   footer{border-top:1px solid var(--line);padding:20px 0 30px;color:var(--dim);font-size:9.5px;line-height:1.8;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -102,22 +103,22 @@
   <header>
     <div class="brand">
       <div class="mark">◈</div>
-      <div><b>LEARNING QUEST</b><small>THREE QUESTS · ONE HUB</small></div>
+      <div><b>LEARNING QUEST</b><small>FOUR QUESTS · ONE HUB</small></div>
     </div>
     <div class="head-right">
-      <a class="pill" href="#projects">三个项目</a>
+      <a class="pill" href="#projects">四个项目</a>
       <a class="pill" href="#about">说明</a>
     </div>
   </header>
 
   <section class="hero fade">
-    <span class="eyebrow"><i></i> THREE QUESTS · ONE HUB</span>
-    <h1>把学习，<br>做成<span class="grad">三个世界</span>。</h1>
-    <p>React Native、Blender、英语沟通 —— 三套完全不同的技能，同一个逻辑：读一点 → 练一点 → 立刻看到进度。选一个世界，开始今天的 30 分钟。</p>
+    <span class="eyebrow"><i></i> FOUR QUESTS · ONE HUB</span>
+    <h1>把成长，<br>做成<span class="grad">四个世界</span>。</h1>
+    <p>React Native、Blender、英语沟通、减脂计划 —— 四套完全不同的目标，同一个逻辑：读一点 → 练一点 → 立刻看到进度。选一个世界，开始今天的 30 分钟。</p>
     <div class="stats">
-      <div><b>3</b><span>学习项目</span></div>
+      <div><b>4</b><span>成长项目</span></div>
       <div><b>29</b><span>关卡</span></div>
-      <div><b>40</b><span>学习日</span></div>
+      <div><b>12</b><span>周减脂</span></div>
       <div><b>1</b><span>入口</span></div>
     </div>
   </section>
@@ -164,15 +165,29 @@
         <div class="foot"><small>10 篇 · 本地音频</small><span class="arrow">→</span></div>
       </div>
     </a>
+
+    <a class="card card--fitness" href="fitness/">
+      <div class="shot">
+        <span class="badge"><i></i> 12 周 · 60 次训练</span>
+        <img src="assets/fitness.jpg" alt="FIT QUEST 12 周轻减脂" loading="lazy">
+      </div>
+      <div class="body">
+        <span class="kicker">QUEST 04 · HEALTH</span>
+        <h2>FIT QUEST</h2>
+        <p class="sub">每天下班后 30 分钟，12 周减 6–8kg：低冲击有氧 + 2 次力量 + 盘子法饮食，不靠狠。</p>
+        <div class="tags"><span>30 min</span><span>低冲击</span><span>减脂</span></div>
+        <div class="foot"><small>BMI · 体重 · 打卡</small><span class="arrow">→</span></div>
+      </div>
+    </a>
   </section>
 
   <div class="note" id="about">
     <span>ⓘ</span>
-    <div><b>三个项目独立存档。</b> 进度保存在浏览器 <code>localStorage</code>，不登录、不上传。英语项目的 BBC 音频与文字稿仅保留在本地学习设备，公开站点只放计划、打卡和材料清单。</div>
+    <div><b>四个项目独立存档。</b> 进度保存在浏览器 <code>localStorage</code>，不登录、不上传。英语项目的 BBC 音频与文字稿仅保留在本地学习设备；减脂页的体重与打卡也只存在你的浏览器。</div>
   </div>
 
   <footer>
-    <div><b>LEARNING QUEST</b> · 三个世界，一个入口</div>
+    <div><b>LEARNING QUEST</b> · 四个世界，一个入口</div>
     <div>Static site · GitHub Pages · No tracking</div>
   </footer>
 </div>
