@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f6f1e6" />
+<title>English 10×8 · 打卡</title>
+<style>
+  :root{
+    --paper:#f6f1e6;
+    --card:#fffdf8;
+    --ink:#17231f;
+    --muted:#6c756f;
+    --line:#ded6c6;
+    --green:#2f6b4f;
+    --green-dark:#1d3c2e;
+    --green-soft:#e4efe6;
+    --orange:#d97742;
+    --orange-soft:#f7e5d7;
+    --gold:#e7b85c;
+    --shadow:0 18px 50px rgba(38,45,35,.10);
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    color:var(--ink);
+    background:
+      radial-gradient(900px 500px at 10% -10%, rgba(47,107,79,.10), transparent 60%),
+      radial-gradient(800px 500px at 100% 0%, rgba(217,119,66,.09), transparent 55%),
+      var(--paper);
+    font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  button,select,textarea{font:inherit;color:inherit}
+  button{cursor:pointer}
+  a{color:var(--green);text-underline-offset:3px}
+  .wrap{max-width:1080px;margin:0 auto;padding:30px 20px 60px}
+  .deploy-banner{margin-bottom:16px;padding:9px 12px;border-radius:10px;background:#f4ead8;border:1px solid #e6d4b4;color:#8a5b2a;font-size:10.5px;line-height:1.6}
+
+  /* header */
+  .top{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:24px}
+  .brand{display:flex;align-items:center;gap:12px}
+  .mark{
+    width:48px;height:48px;border-radius:14px;display:grid;place-items:center;
+    background:var(--green-dark);color:#f6f1e6;font:800 15px/1 ui-monospace,SFMono-Regular,Menlo,monospace;
+    letter-spacing:.04em;box-shadow:0 8px 20px rgba(29,60,46,.25);
+  }
+  .brand h1{margin:0;font-size:19px;letter-spacing:-.02em}
+  .brand p{margin:3px 0 0;font-size:11px;color:var(--muted);letter-spacing:.04em}
+  .stats{display:flex;gap:10px}
+  .stat{
+    min-width:82px;padding:10px 13px;border:1px solid var(--line);border-radius:14px;
+    background:rgba(255,253,248,.72);text-align:center;
+  }
+  .stat b{display:block;font-size:22px;line-height:1;letter-spacing:-.03em}
+  .stat span{display:block;margin-top:5px;font-size:9px;color:var(--muted);letter-spacing:.08em}
+  .stat b em{font-style:normal;font-size:11px;color:var(--muted)}
+
+  /* today */
+  .today{
+    position:relative;overflow:hidden;border-radius:24px;padding:26px 28px 24px;
+    color:#f8f4e9;background:linear-gradient(135deg,#183629 0%,#26503d 58%,#2f6b4f 100%);
+    box-shadow:var(--shadow);
+  }
+  .today::before{
+    content:"";position:absolute;width:360px;height:360px;border-radius:50%;
+    right:-130px;top:-160px;border:1px solid rgba(247,241,230,.16);
+  }
+  .today::after{
+    content:"";position:absolute;width:240px;height:240px;border-radius:50%;
+    right:-70px;bottom:-150px;background:rgba(231,184,92,.10);
+  }
+  .today-head{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .kicker{font:11px/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:#c9d9cd}
+  .date-chip{font-size:11px;color:#c9d9cd}
+  .today h2{position:relative;z-index:1;margin:14px 0 8px;font-size:clamp(24px,3.6vw,34px);letter-spacing:-.03em;line-height:1.2}
+  .meta{position:relative;z-index:1;display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+  .pill{display:inline-flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;font-size:10px;letter-spacing:.04em;background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.16);color:#e8efe9}
+  .pill.focus{background:rgba(231,184,92,.16);border-color:rgba(231,184,92,.3);color:#f4d79b}
+  .pill.material-link{color:#f4d79b;text-decoration:none;border-style:dashed}
+  .pill.material-link:hover{background:rgba(255,255,255,.18)}
+  .today p.task{position:relative;z-index:1;margin:0 0 18px;max-width:720px;font-size:14px;line-height:1.8;color:#dce7de}
+  .today-actions{position:relative;z-index:1;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .btn{
+    border:0;border-radius:12px;padding:12px 18px;background:#f6f1e6;color:#183629;
+    font-weight:700;font-size:13px;letter-spacing:.01em;transition:transform .16s ease,box-shadow .16s ease,background .16s ease;
+  }
+  .btn:hover{transform:translateY(-1px);box-shadow:0 8px 18px rgba(0,0,0,.18)}
+  .btn.orange{background:var(--gold);color:#2b1b09}
+  .btn.ghost{background:transparent;color:#f6f1e6;border:1px solid rgba(255,255,255,.26);font-weight:600}
+  .btn.small{padding:8px 12px;font-size:11px}
+  .btn:disabled{opacity:.5;cursor:not-allowed;transform:none;box-shadow:none}
+  select{
+    border-radius:12px;border:1px solid rgba(255,255,255,.24);background:rgba(255,255,255,.08);
+    color:#f6f1e6;padding:11px 12px;font-size:11px;outline:none;
+  }
+  select option{color:#17231f;background:#fffdf8}
+  .today .hint{margin:12px 0 0;font-size:10px;color:#a9bdb0;position:relative;z-index:1}
+
+  /* progress */
+  .progress{margin-top:16px;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:rgba(255,253,248,.72)}
+  .bar{height:9px;border-radius:99px;background:#e8e1d4;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,var(--green),#6fae86);transition:width .5s ease}
+  .progress-meta{display:flex;justify-content:space-between;gap:12px;margin-top:8px;font-size:10px;color:var(--muted);letter-spacing:.04em}
+  .progress-meta b{color:var(--ink)}
+
+  h3.section-title{display:flex;align-items:center;gap:10px;margin:34px 0 13px;font-size:13px;letter-spacing:.02em}
+  h3.section-title::before{content:"";width:7px;height:7px;border-radius:2px;background:var(--orange);transform:rotate(45deg)}
+
+  /* weeks */
+  .week-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:9px}
+  .week{
+    padding:12px 13px;border:1px solid var(--line);border-radius:14px;background:var(--card);
+    transition:border-color .18s ease,transform .18s ease;
+  }
+  .week.now{border-color:var(--green);box-shadow:0 0 0 3px rgba(47,107,79,.08)}
+  .week b{display:block;font-size:12px}
+  .week small{display:block;margin-top:3px;font-size:9px;color:var(--muted)}
+  .week .wprogress{margin-top:9px;height:5px;border-radius:99px;background:#eee7da;overflow:hidden}
+  .week .wprogress i{display:block;height:100%;background:var(--green);border-radius:inherit}
+  .week .wcount{margin-top:5px;font-size:9px;color:var(--muted);font-family:ui-monospace,Menlo,monospace}
+
+  /* materials */
+  .materials{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+  .material{
+    padding:14px 15px;border:1px solid var(--line);border-radius:16px;background:var(--card);
+    transition:border-color .18s ease,box-shadow .18s ease;
+  }
+  .material:hover{border-color:#c8bfae;box-shadow:0 8px 24px rgba(50,55,40,.05)}
+  .material.done{border-color:#b9d2c0;background:linear-gradient(180deg,#fbfdf9,#f7fbf7)}
+  .material-head{display:flex;gap:10px;align-items:flex-start}
+  .mnum{flex-shrink:0;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--green-soft);color:var(--green);font:700 10px/1 ui-monospace,Menlo,monospace}
+  .material h4{margin:0;font-size:13px;letter-spacing:-.01em}
+  .mat-link{display:inline-block;margin-top:9px;font-size:9.5px;color:var(--green);text-decoration:none;border-bottom:1px dashed #b9cbbf;padding-bottom:1px}
+  .mat-link:hover{color:var(--ink)}
+  .material .out{margin:3px 0 0;font-size:9.5px;color:var(--muted);line-height:1.5}
+  .focus-tag{margin-left:auto;flex-shrink:0;font-size:8px;padding:3px 6px;border-radius:5px;background:var(--orange-soft);color:#a8552e}
+  .days{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-top:11px}
+  .day{
+    position:relative;border:1px solid var(--line);border-radius:9px;background:#fbf8f1;
+    padding:7px 4px 6px;text-align:center;transition:all .16s ease;
+  }
+  .day:hover{border-color:#b9ad98;transform:translateY(-1px)}
+  .day span{display:block;font:700 9px/1.2 ui-monospace,Menlo,monospace;color:var(--muted);letter-spacing:.03em}
+  .day small{display:block;margin-top:3px;font-size:8px;color:#9a9182}
+  .day.done{background:var(--green);border-color:var(--green);color:#fff}
+  .day.done span,.day.done small{color:#eaf4ec}
+  .day.done::after{content:"✓";position:absolute;right:4px;top:3px;font-size:8px;color:#d9eddd}
+  .day.min{background:var(--orange);border-color:var(--orange)}
+  .day.min span,.day.min small{color:#fff8ee}
+
+  /* review */
+  .review{padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--card)}
+  .review-top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .review select{border-color:var(--line);background:#fbf8f1;color:var(--ink);padding:8px 10px;font-size:11px}
+  .review select option{background:#fff}
+  .prompts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 10px}
+  .prompt{padding:10px 12px;border-radius:10px;background:var(--green-soft);font-size:10px;line-height:1.6;color:#355843}
+  .prompt b{display:block;margin-bottom:2px;font-size:10px}
+  textarea{
+    width:100%;min-height:84px;resize:vertical;border:1px solid var(--line);border-radius:11px;
+    padding:11px 12px;background:#fbf8f1;font-size:12px;line-height:1.7;outline:none;
+  }
+  textarea:focus{border-color:var(--green);box-shadow:0 0 0 3px rgba(47,107,79,.08)}
+  .review-actions{display:flex;align-items:center;gap:10px;margin-top:10px;flex-wrap:wrap}
+  .saved{font-size:10px;color:var(--green)}
+
+  footer{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-size:10px;color:var(--muted)}
+  .footer-actions{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+  .link-btn{background:none;border:0;padding:0;color:var(--muted);font-size:10px;text-decoration:underline;text-underline-offset:3px}
+  .link-btn:hover{color:var(--ink)}
+  .reset{color:#a8552e}
+  .quote{margin-top:12px;font-size:11px;color:#8b8578;font-style:italic}
+
+  .empty{padding:18px;text-align:center;color:var(--muted);font-size:12px}
+
+  @media (max-width:760px){
+    .wrap{padding:18px 12px 40px}
+    .top{align-items:flex-start}
+    .stats{width:100%;justify-content:flex-end}
+    .today{padding:21px 18px;border-radius:20px}
+    .today h2{font-size:26px}
+    .today-actions{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+    .today-actions #checkBtn{grid-column:1 / -1}
+    .today-actions .btn,.today-actions select{width:100%}
+    .materials{grid-template-columns:1fr}
+    .prompts{grid-template-columns:1fr}
+    .week-list{grid-template-columns:repeat(2,1fr)}
+    .stat{min-width:70px;padding:8px 10px}
+  }
+  @media print{
+    body{background:#fff}
+    .today,.stats,.progress,.weeks,.review,.footer-actions,.hint{display:none!important}
+    .wrap{max-width:none;padding:0}
+    .materials{grid-template-columns:1fr 1fr}
+    .material{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="deploy-banner">公开版 · 计划与打卡可用；BBC 音频/文字稿未上传，仅保留在本地学习设备。</div>
+  <header class="top">
+    <div class="brand">
+      <div class="mark">EN</div>
+      <div>
+        <h1>ENGLISH 10×8</h1>
+        <p>8 周 · 10 篇 · 工作 / 日常 · 每天 07:00–08:00</p>
+      </div>
+    </div>
+    <div class="stats">
+      <div class="stat"><b id="doneCount">0<em>/40</em></b><span>学习日</span></div>
+      <div class="stat"><b id="streak">0</b><span>当前连续</span></div>
+      <div class="stat"><b id="weekNo">0<em>/8</em></b><span>进行到</span></div>
+    </div>
+  </header>
+
+  <section class="today" id="todayCard">
+    <div class="today-head">
+      <span class="kicker" id="todayKicker">NEXT STEP</span>
+      <span class="date-chip" id="todayDate"></span>
+    </div>
+    <h2 id="todayTitle">正在加载…</h2>
+    <div class="meta" id="todayMeta"></div>
+    <p class="task" id="todayTask"></p>
+    <div class="today-actions" id="todayActions">
+      <button class="btn orange" id="checkBtn" type="button">完成这一格</button>
+      <select id="modeSel" aria-label="完成档位">
+        <option value="std">标准 40–50 分钟</option>
+        <option value="min">最低 15 分钟</option>
+        <option value="sos">应急 5 分钟</option>
+      </select>
+      <button class="btn ghost small" id="printBtn" type="button">打印打卡表</button>
+    </div>
+    <p class="hint">做了最低版也算完成。Never miss twice.</p>
+  </section>
+
+  <section class="progress" aria-label="总进度">
+    <div class="bar"><i id="bar"></i></div>
+    <div class="progress-meta"><span><b id="progressText">0 / 40</b> 个学习日完成</span><span id="weekText">准备周</span></div>
+  </section>
+
+  <h3 class="section-title">8 周路线</h3>
+  <div class="week-list" id="weekList"></div>
+
+  <h3 class="section-title">10 篇材料 · 每篇 4 个学习日</h3>
+  <div class="materials" id="materialList"></div>
+
+  <h3 class="section-title">周五复盘</h3>
+  <section class="review">
+    <div class="review-top">
+      <div>
+        <b style="font-size:12px">20:30 · 20 分钟</b>
+        <div style="font-size:10px;color:var(--muted);margin-top:3px">不要写长篇总结，只写三件事。</div>
+      </div>
+      <select id="reviewWeek" aria-label="选择复盘周"></select>
+    </div>
+    <div class="prompts">
+      <div class="prompt"><b>完成了什么</b>这周实际学了几天？</div>
+      <div class="prompt"><b>卡在哪</b>听不清、说不出，还是没时间？</div>
+      <div class="prompt"><b>下周只改一件事</b>只写一个动作。</div>
+    </div>
+    <textarea id="reviewText" placeholder="本周完成 5 天；卡在连读和开口；下周每天先跟读 5 分钟再开始听写。"></textarea>
+    <div class="review-actions">
+      <button class="btn small" id="saveReview" type="button">保存复盘</button>
+      <span class="saved" id="reviewSaved"></span>
+    </div>
+  </section>
+
+  <footer>
+    <div>开始 2026-12-07 · 结束 2027-01-29 · 80% 完成率就算成功</div>
+    <div class="footer-actions">
+      <a href="plan.html" target="_blank" rel="noopener">完整计划</a>
+      <button class="link-btn" id="resetBtn" type="button">重置进度</button>
+    </div>
+  </footer>
+  <p class="quote">“先开始 5 分钟。不要等状态，状态是开始之后才来的。”</p>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  const START = new Date(2026, 11, 7); // 2026-12-07, local time
+  const KEY = "english108.save.v1";
+  const PHASES = [
+    { label: "D1 · 盲听 + 听写", task: "不看文本听 3 遍，逐句写下听到的内容；听不出来就反复听，最后才看原文。" },
+    { label: "D2 · 查证 + 跟读", task: "查生词、搭配、语法；逐句跟读，模仿语音语调。自己查，不等人喂。" },
+    { label: "D3 · 背诵 + 影子跟读", task: "分段背；0.75x → 1x 影子跟读；录一段，和原声对比。" },
+    { label: "D4 · 同步 + 复述", task: "全文跟到原速；用自己的话复述 60–90 秒；整理 3–5 个表达。" }
+  ];
+  const MATERIALS = [
+    { title: "日常作息 & 习惯", focus: "日常", output: "描述你的一天 + 反问对方", file: "materials.html#m1" },
+    { title: "餐厅 & 点餐", focus: "日常", output: "点餐、问推荐、处理上错菜", file: "materials.html#m2" },
+    { title: "周末计划 & 邀请", focus: "日常", output: "邀请、接受、拒绝、改期", file: "materials.html#m3" },
+    { title: "童年 & 过去经历", focus: "日常", output: "90 秒过去经历，带时间顺序", file: "materials.html#m4" },
+    { title: "职场寒暄 & 自我介绍", focus: "工作", output: "60 秒自我介绍 + 3 个追问", file: "materials.html#m5" },
+    { title: "电话 & 视频沟通", focus: "工作", output: "接打电话、视频会议开场与收尾", file: "materials.html#m6" },
+    { title: "会议 & 项目沟通", focus: "工作", output: "90 秒项目进展 + 澄清问题", file: "materials.html#m7" },
+    { title: "观点 & 礼貌反对", focus: "工作", output: "观点 + 让步 + 礼貌反驳", file: "materials.html#m8" },
+    { title: "道歉 & 问题补救", focus: "工作", output: "道歉、说明问题、提出补救方案", file: "materials.html#m9" },
+    { title: "面试 & 自我展示", focus: "工作", output: "3 分钟面试回答 / 自我展示 + Q&A", file: "materials.html#m10" }
+  ];
+  function load() {
+    try {
+      const raw = localStorage.getItem(KEY);
+      if (!raw) throw new Error("no save");
+      const s = JSON.parse(raw);
+      return {
+        done: s.done && typeof s.done === "object" ? s.done : {},
+        modes: s.modes && typeof s.modes === "object" ? s.modes : {},
+        reviews: s.reviews && typeof s.reviews === "object" ? s.reviews : {},
+        prep: Boolean(s.prep)
+      };
+    } catch (e) {
+      return { done: {}, modes: {}, reviews: {}, prep: false };
+    }
+  }
+
+  const state = load();
+  let reviewWeek = 0;
+
+  function pad(n) { return String(n).padStart(2, "0"); }
+  function ymd(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function md(d) { return (d.getMonth() + 1) + "/" + pad(d.getDate()); }
+  function weekday(d) { return ["周日", "周一", "周二", "周三", "周四", "周五", "周六"][d.getDay()]; }
+  function midnight(d) { return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+  function diffDays(a, b) { return Math.round((midnight(b) - midnight(a)) / 86400000); }
+
+  const DAYS = (() => {
+    const out = [];
+    const d = new Date(START);
+    while (out.length < 40) {
+      if (d.getDay() !== 0 && d.getDay() !== 6) out.push(new Date(d));
+      d.setDate(d.getDate() + 1);
+    }
+    return out;
+  })();
+
+  const now = new Date();
+  const today = midnight(now);
+  const beforeStart = today < START;
+  const afterEnd = today > DAYS[39];
+  const currentWeek = beforeStart ? 0 : Math.min(8, Math.max(1, Math.ceil((diffDays(START, today) + 1) / 7)));
+
+  function save() {
+    try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+  }
+
+  function completedCount() {
+    return DAYS.reduce((n, _, i) => n + (state.done[i] ? 1 : 0), 0);
+  }
+
+  function streakCount() {
+    let n = 0;
+    for (let i = DAYS.length - 1; i >= 0; i--) {
+      if (state.done[i]) n++;
+      else if (n > 0) break;
+    }
+    return n;
+  }
+
+  function firstIncomplete() {
+    for (let i = 0; i < DAYS.length; i++) if (!state.done[i]) return i;
+    return -1;
+  }
+
+  function weekDone(w) {
+    let n = 0;
+    for (let i = w * 5; i < Math.min(DAYS.length, w * 5 + 5); i++) if (state.done[i]) n++;
+    return n;
+  }
+
+  function updateHeader() {
+    const total = completedCount();
+    document.getElementById("doneCount").innerHTML = total + "<em>/40</em>";
+    document.getElementById("streak").textContent = streakCount();
+    document.getElementById("weekNo").innerHTML = (beforeStart ? 0 : currentWeek) + "<em>/8</em>";
+    document.getElementById("bar").style.width = (total / 40 * 100) + "%";
+    document.getElementById("progressText").textContent = total + " / 40";
+    document.getElementById("weekText").textContent = beforeStart ? "准备周 · 12/07 开始" : afterEnd ? "计划结束 · 做最终测试" : "第 " + currentWeek + " 周";
+  }
+
+  function renderToday() {
+    const kicker = document.getElementById("todayKicker");
+    const dateEl = document.getElementById("todayDate");
+    const title = document.getElementById("todayTitle");
+    const meta = document.getElementById("todayMeta");
+    const task = document.getElementById("todayTask");
+    const checkBtn = document.getElementById("checkBtn");
+    const modeSel = document.getElementById("modeSel");
+    const actions = document.getElementById("todayActions");
+
+    actions.style.display = "flex";
+
+    if (beforeStart) {
+      kicker.textContent = "DAY 0 · 准备周";
+      dateEl.textContent = "12/07 周一正式开始";
+      title.textContent = "材料已就位：试听 M1，录 30 秒基线";
+      meta.innerHTML = '<span class="pill">10 篇 · 5–11 分钟</span><span class="pill focus">工作 / 日常</span><a class="pill material-link" href="materials.html" target="_blank" rel="noopener">打开材料库 →</a>';
+      task.textContent = "打开材料库，试听 M1 前 30 秒（不要开始听写）；录一段 30 秒英文自我介绍存为 week0.m4a；把 07:00 的闹钟改名 English 10×8。";
+      modeSel.style.display = "none";
+      checkBtn.disabled = false;
+      checkBtn.textContent = state.prep ? "Day 0 已完成 ✓" : "Day 0 完成";
+      if (state.prep) {
+        title.textContent = "准备完成，等周一开学";
+        task.textContent = "环境已经就位。12/07 早上 07:00，打开第一格，先听 1 分钟。";
+      }
+      checkBtn.onclick = () => {
+        state.prep = !state.prep;
+        save();
+        renderToday();
+        if (state.prep) {
+          title.textContent = "准备完成，等周一开学";
+          task.textContent = "环境已经就位。12/07 早上 07:00，打开第一格，先听 1 分钟。";
+        }
+      };
+      return;
+    }
+
+    const idx = firstIncomplete();
+    if (idx < 0) {
+      kicker.textContent = "COMPLETE";
+      dateEl.textContent = "40 / 40";
+      title.textContent = "40 个学习日全部完成";
+      meta.innerHTML = '<span class="pill">最终测试</span><span class="pill focus">3 分钟自述 + Q&A</span>';
+      task.textContent = "回听 week0.m4a 和第 10 篇录音，写下 3 个进步；找一个 AI 或朋友做 5 分钟英文问答。";
+      modeSel.style.display = "none";
+      checkBtn.disabled = true;
+      checkBtn.textContent = "全部完成 ✓";
+      checkBtn.onclick = null;
+      return;
+    }
+
+    const material = MATERIALS[Math.floor(idx / 4)];
+    const phase = PHASES[idx % 4];
+    const dayNo = idx + 1;
+    const date = DAYS[idx];
+    const isPast = date < today;
+
+    kicker.textContent = (isPast ? "CONTINUE · 从这一格继续" : "NEXT STEP · 下一步") + " · DAY " + dayNo;
+    dateEl.textContent = md(date) + " " + weekday(date);
+    title.textContent = "M" + (Math.floor(idx / 4) + 1) + " · " + material.title;
+    meta.innerHTML = '<span class="pill">' + phase.label + "</span>" +
+      '<span class="pill focus">' + material.focus + "</span>" +
+      '<span class="pill">输出：' + material.output + "</span>" +
+      '<a class="pill material-link" href="' + material.file + '" target="_blank" rel="noopener">打开材料 →</a>';
+    task.textContent = phase.task;
+    modeSel.style.display = "";
+    modeSel.value = state.modes[idx] || "std";
+    checkBtn.disabled = false;
+    checkBtn.textContent = "完成这一格";
+    checkBtn.onclick = () => {
+      state.done[idx] = true;
+      state.modes[idx] = modeSel.value;
+      save();
+      renderAll();
+    };
+  }
+
+  function renderWeeks() {
+    const el = document.getElementById("weekList");
+    el.innerHTML = Array.from({ length: 8 }, (_, w) => {
+      const start = DAYS[w * 5];
+      const end = DAYS[Math.min(DAYS.length - 1, w * 5 + 4)];
+      const n = weekDone(w);
+      return '<div class="week ' + (currentWeek === w + 1 && !beforeStart ? "now" : "") + '">' +
+        "<b>W" + (w + 1) + "</b>" +
+        "<small>" + md(start) + "–" + md(end) + "</small>" +
+        '<div class="wprogress"><i style="width:' + (n / 5 * 100) + '%"></i></div>' +
+        '<div class="wcount">' + n + " / 5 天</div>" +
+        "</div>";
+    }).join("");
+  }
+
+  function renderMaterials() {
+    const el = document.getElementById("materialList");
+    el.innerHTML = MATERIALS.map((m, mi) => {
+      const days = Array.from({ length: 4 }, (_, p) => {
+        const idx = mi * 4 + p;
+        const d = DAYS[idx];
+        const done = Boolean(state.done[idx]);
+        const mode = state.modes[idx];
+        const cls = "day" + (done ? (mode === "min" || mode === "sos" ? " done min" : " done") : "");
+        return '<button class="' + cls + '" type="button" data-day="' + idx + '" title="Day ' + (idx + 1) + ' · ' + PHASES[p].label + '" aria-pressed="' + done + '">' +
+          "<span>D" + (p + 1) + "</span><small>" + md(d) + "</small></button>";
+      }).join("");
+      const isDone = [0, 1, 2, 3].every((p) => state.done[mi * 4 + p]);
+      return '<div class="material' + (isDone ? " done" : "") + '">' +
+        '<div class="material-head">' +
+        '<span class="mnum">M' + (mi + 1) + "</span>" +
+        "<div><h4>" + m.title + "</h4><p class=\"out\">" + m.output + "</p></div>" +
+        '<span class="focus-tag">' + m.focus + "</span>" +
+        "</div>" +
+        '<div class="days">' + days + "</div>" +
+        '<a class="mat-link" href="' + m.file + '" target="_blank" rel="noopener">打开材料 →</a>' +
+        "</div>";
+    }).join("");
+
+    el.querySelectorAll("[data-day]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.day);
+        if (state.done[idx]) {
+          delete state.done[idx];
+          delete state.modes[idx];
+        } else {
+          state.done[idx] = true;
+          state.modes[idx] = "std";
+        }
+        save();
+        renderAll();
+      });
+    });
+  }
+
+  function renderReview() {
+    const sel = document.getElementById("reviewWeek");
+    if (!sel.options.length) {
+      sel.innerHTML = Array.from({ length: 8 }, (_, w) => {
+        const start = DAYS[w * 5];
+        const end = DAYS[Math.min(DAYS.length - 1, w * 5 + 4)];
+        return '<option value="' + w + '">W' + (w + 1) + " · " + md(start) + "–" + md(end) + "</option>";
+      }).join("");
+      reviewWeek = beforeStart ? 0 : Math.min(7, Math.max(0, currentWeek - 1));
+      sel.value = reviewWeek;
+    }
+    document.getElementById("reviewText").value = state.reviews[reviewWeek] || "";
+    document.getElementById("reviewSaved").textContent = "";
+    sel.onchange = () => {
+      reviewWeek = Number(sel.value);
+      document.getElementById("reviewText").value = state.reviews[reviewWeek] || "";
+      document.getElementById("reviewSaved").textContent = "";
+    };
+  }
+
+  function renderAll() {
+    updateHeader();
+    renderToday();
+    renderWeeks();
+    renderMaterials();
+    renderReview();
+  }
+
+  document.getElementById("reviewText").addEventListener("input", () => {
+    const value = document.getElementById("reviewText").value;
+    if (value.trim()) state.reviews[reviewWeek] = value;
+    else delete state.reviews[reviewWeek];
+    save();
+  });
+
+  document.getElementById("saveReview").addEventListener("click", () => {
+    const text = document.getElementById("reviewText").value.trim();
+    if (text) state.reviews[reviewWeek] = text;
+    else delete state.reviews[reviewWeek];
+    save();
+    document.getElementById("reviewSaved").textContent = "已保存 ✓";
+    setTimeout(() => {
+      document.getElementById("reviewSaved").textContent = "";
+    }, 1800);
+  });
+
+  document.getElementById("printBtn").addEventListener("click", () => window.print());
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    if (!confirm("清空所有打卡和复盘记录？此操作不可撤销。")) return;
+    state.done = {};
+    state.modes = {};
+    state.reviews = {};
+    state.prep = false;
+    save();
+    renderAll();
+  });
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
