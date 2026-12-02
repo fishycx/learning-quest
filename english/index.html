@@ -397,7 +397,7 @@
       kicker.textContent = "DAY 0 · 准备周";
       dateEl.textContent = "12/07 周一正式开始";
       title.textContent = "材料已就位：试听 M1，录 30 秒基线";
-      meta.innerHTML = '<span class="pill">10 篇 · 5–11 分钟</span><span class="pill focus">工作 / 日常</span><a class="pill material-link" href="materials.html" target="_blank" rel="noopener">打开材料库 →</a>';
+      meta.innerHTML = '<span class="pill">10 篇 · 5–11 分钟</span><span class="pill focus">工作 / 日常</span><a class="pill material-link" href="materials.html" target="_blank" rel="noopener">材料清单 →</a>';
       task.textContent = "打开材料库，试听 M1 前 30 秒（不要开始听写）；录一段 30 秒英文自我介绍存为 week0.m4a；把 07:00 的闹钟改名 English 10×8。";
       modeSel.style.display = "none";
       checkBtn.disabled = false;
@@ -444,7 +444,7 @@
     meta.innerHTML = '<span class="pill">' + phase.label + "</span>" +
       '<span class="pill focus">' + material.focus + "</span>" +
       '<span class="pill">输出：' + material.output + "</span>" +
-      '<a class="pill material-link" href="' + material.file + '" target="_blank" rel="noopener">打开材料 →</a>';
+      '<a class="pill material-link" href="' + material.file + '" target="_blank" rel="noopener">材料清单 →</a>';
     task.textContent = phase.task;
     modeSel.style.display = "";
     modeSel.value = state.modes[idx] || "std";
@@ -493,7 +493,7 @@
         '<span class="focus-tag">' + m.focus + "</span>" +
         "</div>" +
         '<div class="days">' + days + "</div>" +
-        '<a class="mat-link" href="' + m.file + '" target="_blank" rel="noopener">打开材料 →</a>' +
+        '<a class="mat-link" href="' + m.file + '" target="_blank" rel="noopener">材料清单 →</a>' +
         "</div>";
     }).join("");
 
