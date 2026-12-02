@@ -6,7 +6,7 @@ Three static learning projects in one hub, deployed with GitHub Pages:
 - [BLENDER QUEST](blender-quest/) — 15 levels from viewport to game assets
 - [ENGLISH 10×8](english/) — 8-week English communication tracker
 
-Live site: https://fishycx.github.io/learning-quest/
+Live site: https://fishycx.top/
 
 ## Notes
 
