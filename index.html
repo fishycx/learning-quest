@@ -87,6 +87,12 @@
   .card--blender{--accent:#ff9a52}
   .card--english{--accent:#76c79a}
   .card--fitness{--accent:#e59a72}
+  .tool-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;text-decoration:none;margin:0 0 16px;padding:18px 20px;border:1px solid rgba(231,184,92,.28);border-radius:18px;background:linear-gradient(110deg,rgba(231,184,92,.10),rgba(74,168,255,.06));transition:transform .2s ease,border-color .2s ease}
+  .tool-cta:hover{transform:translateY(-2px);border-color:rgba(231,184,92,.55)}
+  .tool-cta .kicker{color:#ffc08a}
+  .tool-cta h2{margin:5px 0 3px;font-size:24px;letter-spacing:-.03em;color:var(--ink)}
+  .tool-cta p{margin:0;color:#a9b4ae;font-size:11.5px;line-height:1.7;max-width:700px}
+  .tool-cta-arrow{font:10px/1.4 var(--mono);color:#ffd18a;white-space:nowrap;letter-spacing:.04em}
   .note{display:flex;align-items:flex-start;gap:10px;padding:14px 16px;border:1px dashed rgba(244,241,234,.16);border-radius:14px;background:rgba(244,241,234,.025);color:#87928c;font-size:11px;line-height:1.8;margin:0 0 44px}
   .note b{color:#cfd8d2}
   footer{border-top:1px solid var(--line);padding:20px 0 30px;color:var(--dim);font-size:9.5px;line-height:1.8;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
@@ -107,6 +113,8 @@
     </div>
     <div class="head-right">
       <a class="pill" href="#projects">四个项目</a>
+      <a class="pill" href="qr/">二维码</a>
+      <a class="pill" href="tools/">工具箱</a>
       <a class="pill" href="#about">说明</a>
     </div>
   </header>
@@ -180,6 +188,15 @@
       </div>
     </a>
   </section>
+
+  <a class="tool-cta" href="tools/">
+    <div>
+      <span class="kicker">TOOLBOX · 小工具</span>
+      <h2>工具箱</h2>
+      <p>二维码生成器、BMI 计算器、15 / 25 / 30 分钟计时器，以及英语打卡、8 周计划和材料清单的快捷入口。</p>
+    </div>
+    <span class="tool-cta-arrow">打开工具箱 →</span>
+  </a>
 
   <div class="note" id="about">
     <span>ⓘ</span>

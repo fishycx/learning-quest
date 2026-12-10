@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#0b0f14" />
+<title>工具箱 · LEARNING QUEST</title>
+<style>
+  :root{
+    --bg:#0b0f14;--panel:#11171e;--ink:#f4f1ea;--muted:#9ba6a0;--dim:#66716c;
+    --line:rgba(244,241,234,.14);--gold:#e7b85c;--coral:#e59a72;--green:#76c79a;--blue:#67c7ff;
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased;
+    background:radial-gradient(900px 500px at 8% -8%,rgba(74,168,255,.12),transparent 60%),radial-gradient(800px 500px at 95% 0%,rgba(255,138,61,.11),transparent 58%),linear-gradient(180deg,#0b0f14,#080b0f)}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(244,241,234,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(244,241,234,.04) 1px,transparent 1px);background-size:72px 72px;mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 10%,transparent 80%);-webkit-mask-image:radial-gradient(ellipse 80% 55% at 50% 0%,#000 10%,transparent 80%)}
+  a{color:inherit}
+  .wrap{position:relative;z-index:1;max-width:1000px;margin:0 auto;padding:0 22px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+  .mark{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:linear-gradient(135deg,#d9f0ff,#ffd7b8);color:#0b0f14;font:800 13px/1 var(--mono)}
+  .brand b{display:block;font:700 11px/1.1 var(--mono);letter-spacing:.14em}
+  .brand small{display:block;margin-top:3px;font-size:8px;color:var(--dim);letter-spacing:.1em}
+  .pill{border:1px solid var(--line);background:rgba(244,241,234,.04);color:var(--muted);border-radius:999px;padding:6px 10px;font:9px/1.4 var(--mono);letter-spacing:.06em;text-decoration:none}
+  .pill:hover{color:var(--ink);border-color:rgba(244,241,234,.3)}
+  .hero{padding:36px 0 22px;max-width:760px}
+  .kicker{font:9px/1.4 var(--mono);letter-spacing:.18em;color:#ffc08a}
+  h1{margin:10px 0 8px;font-size:clamp(38px,6vw,58px);line-height:1.05;letter-spacing:-.045em}
+  .hero p{margin:0;color:#a9b4ae;font-size:13px;line-height:1.8}
+  .qr-feature{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;text-decoration:none;margin:0 0 14px;padding:18px 20px;border:1px solid rgba(231,184,92,.3);border-radius:18px;background:linear-gradient(110deg,rgba(231,184,92,.10),rgba(118,199,154,.06));transition:.2s ease}
+  .qr-feature:hover{transform:translateY(-2px);border-color:rgba(231,184,92,.55)}
+  .qr-feature h2{margin:6px 0 3px;font-size:24px;letter-spacing:-.03em}
+  .qr-feature p{margin:0;color:#a9b4ae;font-size:11px;line-height:1.7;max-width:650px}
+  .qr-feature-arrow{color:#ffd18a;font:10px/1.4 var(--mono);letter-spacing:.04em;white-space:nowrap}
+  .tools-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:8px 0 0}
+  .panel{background:linear-gradient(180deg,rgba(17,23,30,.95),rgba(12,17,22,.96));border:1px solid var(--line);border-radius:18px;padding:18px}
+  .panel-kicker{font:8.5px/1.4 var(--mono);letter-spacing:.14em;color:var(--gold)}
+  .panel h2{margin:7px 0 4px;font-size:20px;letter-spacing:-.03em}
+  .panel .sub{margin:0 0 14px;color:var(--muted);font-size:10.5px;line-height:1.7}
+  .field-row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+  .field{flex:1;min-width:100px;border:1px solid var(--line);background:#0c1117;border-radius:9px;padding:7px 9px}
+  .field span{display:block;font:8px/1.4 var(--mono);color:var(--dim);letter-spacing:.04em;margin-bottom:2px}
+  .field input{width:100%;border:0;outline:none;background:transparent;color:var(--ink);font:16px/1.4 var(--mono)}
+  .btn{border:0;border-radius:9px;background:var(--gold);color:#2e220c;font-size:11px;font-weight:700;padding:9px 13px;cursor:pointer}
+  .btn:hover{filter:brightness(1.06)}
+  .btn.ghost{background:rgba(244,241,234,.08);color:var(--ink);border:1px solid var(--line)}
+  .bmi-result{margin-top:12px;padding:11px 12px;border-radius:10px;background:rgba(231,184,92,.08);border:1px solid rgba(231,184,92,.2)}
+  .bmi-result b{font:700 28px/1 var(--mono);color:#ffd18a}
+  .bmi-result span{font-size:9.5px;color:var(--muted);margin-left:6px}
+  .bmi-result p{margin:4px 0 0;font-size:10px;line-height:1.6;color:#c2cbc5}
+  .note{font-size:9px;color:var(--dim);line-height:1.7;margin:10px 0 0}
+  .timer{font:700 44px/1 var(--mono);letter-spacing:-.04em;color:#ffd18a;text-align:center;margin:12px 0 10px}
+  .timer-presets{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;margin-bottom:9px}
+  .timer-presets button{border:1px solid var(--line);background:#0c1117;color:var(--muted);border-radius:7px;padding:5px 9px;font:9px/1.4 var(--mono);cursor:pointer}
+  .timer-presets button.active{border-color:var(--gold);color:#ffd18a;background:rgba(231,184,92,.09)}
+  .timer-actions{display:flex;gap:6px;justify-content:center}
+  .links-panel{margin-top:14px;border:1px solid var(--line);border-radius:18px;padding:16px 18px;background:rgba(244,241,234,.025)}
+  .links-panel h2{margin:0 0 10px;font-size:16px;letter-spacing:-.02em}
+  .quick-links{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+  .quick-links a{display:flex;justify-content:space-between;gap:8px;text-decoration:none;border:1px solid var(--line);border-radius:9px;padding:9px 10px;font-size:10.5px;color:#c4cec8;background:#0c1117}
+  .quick-links a:hover{border-color:rgba(244,241,234,.3);color:var(--ink)}
+  .quick-links a span{color:var(--dim);font:8px/1.4 var(--mono)}
+  footer{margin-top:26px;padding:18px 0 30px;border-top:1px solid var(--line);color:var(--dim);font-size:9px;line-height:1.8}
+  @media(max-width:780px){.tools-grid{grid-template-columns:1fr}.quick-links{grid-template-columns:1fr}.wrap{padding:0 14px}h1{font-size:42px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../">
+      <div class="mark">◈</div>
+      <div><b>LEARNING QUEST</b><small>TOOLBOX · 小工具</small></div>
+    </a>
+    <a class="pill" href="../">← 回到首页</a>
+  </header>
+
+  <section class="hero">
+    <span class="kicker">TOOLS FOR THE DAILY GRIND</span>
+    <h1>工具箱</h1>
+    <p>不用装 App，打开就能用。计算、计时、进入学习页面，全部在浏览器本地运行，不上传数据。</p>
+  </section>
+
+  <a class="qr-feature" href="../qr/">
+    <div>
+      <span class="panel-kicker">NEW · TOOL 00</span>
+      <h2>二维码生成器</h2>
+      <p>网址 / 文字 → 实时二维码。支持 PNG、SVG、颜色和透明背景，本地生成不上传。</p>
+    </div>
+    <span class="qr-feature-arrow">打开 QR STUDIO →</span>
+  </a>
+
+  <div class="tools-grid">
+    <section class="panel">
+      <span class="panel-kicker">01 · BODY</span>
+      <h2>BMI 计算器</h2>
+      <p class="sub">按中国成人标准：18.5–23.9 正常，24–27.9 超重，≥28 肥胖。BMI 只是筛查，不是诊断。</p>
+      <div class="field-row">
+        <label class="field"><span>身高 cm</span><input id="height" type="number" value="169" min="100" max="230" step="0.5"></label>
+        <label class="field"><span>体重 kg</span><input id="weight" type="number" value="86.5" min="30" max="200" step="0.1"></label>
+      </div>
+      <button class="btn" id="bmiBtn" type="button">计算 BMI</button>
+      <div class="bmi-result" id="bmiResult" aria-live="polite"></div>
+      <p class="note">健康体重范围会随身高变化；减脂目标请结合医生/营养师建议。</p>
+    </section>
+
+    <section class="panel">
+      <span class="panel-kicker">02 · FOCUS</span>
+      <h2>专注计时器</h2>
+      <p class="sub">15 / 25 / 30 分钟。开始后可以切到别的窗口，计时继续。</p>
+      <div class="timer" id="timerDisplay">25:00</div>
+      <div class="timer-presets" id="timerPresets">
+        <button type="button" data-min="15">15 分钟</button>
+        <button type="button" data-min="25" class="active">25 分钟</button>
+        <button type="button" data-min="30">30 分钟</button>
+      </div>
+      <div class="timer-actions">
+        <button class="btn" id="timerStart" type="button">开始</button>
+        <button class="btn ghost" id="timerReset" type="button">重置</button>
+      </div>
+      <p class="note">结束后不会响铃，看到“时间到”就停下手上的事，起来走两分钟。</p>
+    </section>
+  </div>
+
+  <section class="links-panel">
+    <h2>学习入口</h2>
+    <div class="quick-links">
+      <a href="../english/"><span>ENGLISH 10×8 · 打卡</span>打开 →</a>
+      <a href="../english/plan.html"><span>8 周计划</span>查看 →</a>
+      <a href="../english/materials.html"><span>10 篇材料清单</span>查看 →</a>
+      <a href="../fitness/"><span>FIT QUEST · 12 周减脂</span>打开 →</a>
+    </div>
+  </section>
+
+  <footer>LEARNING QUEST · TOOLBOX。所有计算与计时都在本地浏览器完成，不会上传。</footer>
+</div>
+
+<script>
+(() => {
+  "use strict";
+
+  // BMI
+  const height = document.getElementById("height");
+  const weight = document.getElementById("weight");
+  const bmiResult = document.getElementById("bmiResult");
+  function calcBMI() {
+    const h = parseFloat(height.value) / 100;
+    const w = parseFloat(weight.value);
+    if (!Number.isFinite(h) || !Number.isFinite(w) || h <= 0 || w <= 0) {
+      bmiResult.innerHTML = "<p>请输入有效的身高和体重。</p>";
+      return;
+    }
+    const bmi = w / (h * h);
+    let tag = "正常范围";
+    let color = "#76c79a";
+    if (bmi < 18.5) { tag = "偏瘦"; color = "#67c7ff"; }
+    else if (bmi < 24) { tag = "正常范围"; color = "#76c79a"; }
+    else if (bmi < 28) { tag = "超重范围"; color = "#e7b85c"; }
+    else { tag = "肥胖范围 · 建议先体检"; color = "#e59a72"; }
+    const low = 18.5 * h * h;
+    const high = 23.9 * h * h;
+    bmiResult.innerHTML = `<b>${bmi.toFixed(1)}</b><span style="color:${color}">${tag}</span><p>当前 ${w.toFixed(1)}kg · 身高 ${(h*100).toFixed(0)}cm · 健康体重参考 ${low.toFixed(1)}–${high.toFixed(1)}kg</p>`;
+  }
+  document.getElementById("bmiBtn").addEventListener("click", calcBMI);
+  [height, weight].forEach((el) => el.addEventListener("input", calcBMI));
+  calcBMI();
+
+  // Timer
+  const display = document.getElementById("timerDisplay");
+  const presets = [...document.querySelectorAll("#timerPresets [data-min]")];
+  const startBtn = document.getElementById("timerStart");
+  const resetBtn = document.getElementById("timerReset");
+  let total = 25 * 60;
+  let left = total;
+  let running = false;
+  let timerId = null;
+
+  function paint() {
+    const m = Math.floor(left / 60);
+    const s = left % 60;
+    display.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    startBtn.textContent = running ? "暂停" : (left === total ? "开始" : "继续");
+  }
+  function stop() { running = false; clearInterval(timerId); timerId = null; paint(); }
+  function setMinutes(min) {
+    stop(); total = min * 60; left = total;
+    presets.forEach((b) => b.classList.toggle("active", Number(b.dataset.min) === min));
+    paint();
+  }
+  presets.forEach((b) => b.addEventListener("click", () => setMinutes(Number(b.dataset.min))));
+  startBtn.addEventListener("click", () => {
+    if (running) { stop(); return; }
+    if (left <= 0) left = total;
+    running = true; paint();
+    timerId = setInterval(() => {
+      left -= 1;
+      if (left <= 0) { left = 0; paint(); stop(); display.textContent = "时间到"; return; }
+      paint();
+    }, 1000);
+  });
+  resetBtn.addEventListener("click", () => setMinutes(total / 60));
+  paint();
+})();
+</script>
+</body>
+</html>
