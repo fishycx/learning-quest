@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f7f3ea" />
+<title>DOODLE · 小画家</title>
+<style>
+  :root{
+    --paper:#f7f3ea;--ink:#1d2b27;--muted:#6d7770;--dim:#9a9588;--line:#ddd5c5;
+    --card:#fffdf8;--teal:#2f6b4f;--coral:#df7a5e;--gold:#e2b45c;--blue:#4a7fb5;
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  html,body{min-height:100%}
+  body{margin:0;color:var(--ink);font-family:var(--font);line-height:1.7;background:
+    radial-gradient(900px 500px at 8% -8%,rgba(74,127,181,.10),transparent 62%),
+    radial-gradient(800px 500px at 100% 0%,rgba(223,122,94,.09),transparent 55%),
+    var(--paper);-webkit-font-smoothing:antialiased}
+  a{color:var(--teal)}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:18px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+  .mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--coral);color:#fffdf8;font:800 12px/1 var(--mono)}
+  .brand b{display:block;font:700 11px/1.1 var(--mono);letter-spacing:.15em}
+  .brand small{display:block;margin-top:3px;font-size:8px;color:var(--dim);letter-spacing:.1em}
+  nav{display:flex;gap:7px;flex-wrap:wrap}
+  nav a{font-size:10px;color:var(--muted);text-decoration:none;border:1px solid var(--line);background:rgba(255,253,248,.65);border-radius:999px;padding:6px 10px}
+  nav a:hover{color:var(--ink);border-color:#c7bdab}
+  .studio{max-width:1120px;margin:0 auto;padding:14px 20px 0}
+  .studio:fullscreen{background:var(--paper);padding:12px;display:flex;flex-direction:column;max-width:none}
+  .studio:fullscreen .paper{flex:1;aspect-ratio:auto;min-height:0}
+  .studio:fullscreen .hero-mini{display:none}
+  .hero-mini{display:flex;justify-content:space-between;gap:12px;align-items:flex-end;flex-wrap:wrap;padding:6px 0 12px}
+  .hero-mini h1{margin:0;font-size:clamp(26px,4vw,36px);letter-spacing:-.04em;line-height:1.1}
+  .hero-mini p{margin:0;font-size:10.5px;color:var(--muted);max-width:480px}
+  .toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:10px 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;box-shadow:0 8px 26px rgba(40,50,40,.05)}
+  .group{display:flex;gap:5px;align-items:center;flex-wrap:wrap}
+  .group + .group{padding-left:8px;border-left:1px solid var(--line)}
+  .toolbar .actions{margin-left:auto}
+  .tool{border:1px solid var(--line);background:#fbf8f1;color:var(--muted);border-radius:9px;padding:7px 9px;font-size:10px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+  .tool:hover{border-color:#c6bba8;color:var(--ink)}
+  .tool.active{background:var(--teal);border-color:var(--teal);color:#fff}
+  .tool.ghost{background:transparent}
+  .tool.danger{color:#a8552e}
+  .sizes{display:flex;gap:4px;align-items:center}
+  .size{width:30px;height:30px;border:1px solid var(--line);background:#fbf8f1;border-radius:50%;display:grid;place-items:center;cursor:pointer;padding:0}
+  .size i{display:block;border-radius:50%;background:currentColor;color:var(--ink)}
+  .size.active{border-color:var(--teal);box-shadow:0 0 0 2px rgba(47,107,79,.15)}
+  .palette{display:flex;gap:5px;flex-wrap:wrap;align-items:center}
+  .swatch{width:26px;height:26px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px var(--line);cursor:pointer;padding:0}
+  .swatch.active{outline:2px solid var(--teal);outline-offset:2px}
+  .custom-color{width:28px;height:28px;border-radius:50%;border:1px solid var(--line);padding:0;background:conic-gradient(red,yellow,green,cyan,blue,magenta,red);cursor:pointer;overflow:hidden}
+  .custom-color input{width:44px;height:44px;margin:-8px;border:0;padding:0;cursor:pointer;background:transparent}
+  .stickers{display:flex;gap:3px;flex-wrap:wrap;align-items:center}
+  .sticker{border:1px solid transparent;background:transparent;border-radius:7px;font-size:17px;line-height:1;padding:4px 5px;cursor:pointer}
+  .sticker:hover{background:#f5efe3}
+  .sticker.active{border-color:var(--teal);background:#eef5ef}
+  .label{font:8px/1.4 var(--mono);color:var(--dim);letter-spacing:.06em}
+  .paper-wrap{position:relative;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#fffdf8;box-shadow:0 16px 40px rgba(40,50,40,.08);margin-bottom:10px}
+  .paper{position:relative;width:100%;aspect-ratio:4/3;background:#fff;touch-action:none}
+  .paper canvas{display:block;width:100%;height:100%;cursor:crosshair;touch-action:none}
+  .hint{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;color:#c4baa7;font-size:15px;letter-spacing:.02em;text-align:center;line-height:1.9;transition:opacity .25s ease}
+  .hint.gone{opacity:0}
+  .hint b{display:block;font-size:20px;color:#a99d87;margin-bottom:2px}
+  .statusbar{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--dim);font:9px/1.6 var(--mono);padding:0 2px 12px}
+  footer{padding:16px 0 28px;border-top:1px solid var(--line);color:var(--dim);font-size:9px;line-height:1.8;margin-top:8px}
+  @media(max-width:760px){
+    .studio{padding:8px 12px 0}.wrap{padding:0 12px}
+    header nav{display:none}
+    .toolbar{display:flex;flex-direction:column;align-items:stretch;gap:7px;padding:9px}
+    .toolbar .group{width:100%;justify-content:flex-start}
+    .toolbar .group + .group{padding-left:0;border-left:0}
+    .toolbar .actions{margin-left:0;justify-content:flex-end}
+    .hero-mini h1{font-size:26px}.hero-mini p{font-size:9.5px;max-width:100%}.paper{aspect-ratio:3/4}
+    .tool{padding:6px 8px;font-size:9px}.swatch{width:24px;height:24px}.size{width:28px;height:28px}.sticker{font-size:17px}
+    .paper-wrap{border-radius:12px}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../">
+      <div class="mark">✎</div>
+      <div><b>DOODLE</b><small>小画家 · 随便画</small></div>
+    </a>
+    <nav><a href="../tools/">工具箱</a><a href="../">首页</a></nav>
+  </header>
+</div>
+
+<div class="studio" id="studio">
+  <div class="hero-mini">
+    <div><h1>今天想画什么？</h1></div>
+    <p>选颜色、选粗细，直接在纸上画。画错了可以撤销；画完点“保存图片”。</p>
+  </div>
+
+  <div class="toolbar">
+    <div class="group">
+      <button class="tool active" id="brushTool" type="button">✏️ 画笔</button>
+      <button class="tool" id="eraserTool" type="button">🧽 橡皮</button>
+      <button class="tool ghost" id="undoBtn" type="button" title="撤销">↶ 撤销</button>
+      <button class="tool ghost" id="redoBtn" type="button" title="重做">↷ 重做</button>
+    </div>
+
+    <div class="group">
+      <span class="label">粗细</span>
+      <div class="sizes" id="sizes">
+        <button class="size" type="button" data-size="4" aria-label="细"><i style="width:4px;height:4px"></i></button>
+        <button class="size active" type="button" data-size="8" aria-label="中"><i style="width:8px;height:8px"></i></button>
+        <button class="size" type="button" data-size="16" aria-label="粗"><i style="width:14px;height:14px"></i></button>
+        <button class="size" type="button" data-size="28" aria-label="很粗"><i style="width:22px;height:22px"></i></button>
+      </div>
+    </div>
+
+    <div class="group palette" id="palette">
+      <button class="swatch active" type="button" data-color="#1d2b27" style="background:#1d2b27" aria-label="黑色"></button>
+      <button class="swatch" type="button" data-color="#e85d4a" style="background:#e85d4a" aria-label="红色"></button>
+      <button class="swatch" type="button" data-color="#f29f3d" style="background:#f29f3d" aria-label="橙色"></button>
+      <button class="swatch" type="button" data-color="#f2d04b" style="background:#f2d04b" aria-label="黄色"></button>
+      <button class="swatch" type="button" data-color="#7cb342" style="background:#7cb342" aria-label="绿色"></button>
+      <button class="swatch" type="button" data-color="#2f9e8f" style="background:#2f9e8f" aria-label="青色"></button>
+      <button class="swatch" type="button" data-color="#4a90e2" style="background:#4a90e2" aria-label="蓝色"></button>
+      <button class="swatch" type="button" data-color="#7b61c9" style="background:#7b61c9" aria-label="紫色"></button>
+      <button class="swatch" type="button" data-color="#e26aa8" style="background:#e26aa8" aria-label="粉色"></button>
+      <button class="swatch" type="button" data-color="#8b5e3c" style="background:#8b5e3c" aria-label="棕色"></button>
+      <label class="custom-color" title="自定义颜色"><input type="color" id="customColor" value="#1d2b27" aria-label="自定义颜色"></label>
+    </div>
+
+    <div class="group stickers" id="stickers">
+      <span class="label">贴纸</span>
+      <button class="sticker" type="button" data-sticker="⭐" aria-label="星星">⭐</button>
+      <button class="sticker" type="button" data-sticker="❤️" aria-label="爱心">❤️</button>
+      <button class="sticker" type="button" data-sticker="🌸" aria-label="花">🌸</button>
+      <button class="sticker" type="button" data-sticker="🌈" aria-label="彩虹">🌈</button>
+      <button class="sticker" type="button" data-sticker="🐱" aria-label="猫">🐱</button>
+      <button class="sticker" type="button" data-sticker="🦋" aria-label="蝴蝶">🦋</button>
+      <button class="sticker" type="button" data-sticker="🚀" aria-label="火箭">🚀</button>
+      <button class="sticker" type="button" data-sticker="🍎" aria-label="苹果">🍎</button>
+    </div>
+
+    <div class="group actions">
+      <button class="tool ghost" id="clearBtn" type="button">清空</button>
+      <button class="tool ghost" id="fullscreenBtn" type="button">全屏</button>
+      <button class="tool active" id="saveBtn" type="button" style="background:var(--coral);border-color:var(--coral)">保存图片</button>
+    </div>
+  </div>
+
+  <div class="paper-wrap">
+    <div class="paper" id="paper">
+      <canvas id="canvas" aria-label="画布"></canvas>
+      <div class="hint" id="hint"><div><b>从这里开始画</b>选一个颜色，按住鼠标或手指拖动</div></div>
+    </div>
+  </div>
+
+  <div class="statusbar"><span id="status">笔刷 8px · 黑色</span><span>建议用鼠标 / 触控笔；画完记得保存</span></div>
+</div>
+
+<div class="wrap"><footer>DOODLE · LEARNING QUEST。画布只在你的浏览器里，不会上传。保存后会下载一张 PNG。</footer></div>
+
+<script>
+(() => {
+  "use strict";
+  const canvas = document.getElementById("canvas");
+  const ctx = canvas.getContext("2d");
+  const paper = document.getElementById("paper");
+  const hint = document.getElementById("hint");
+  const status = document.getElementById("status");
+  const brushTool = document.getElementById("brushTool");
+  const eraserTool = document.getElementById("eraserTool");
+  const undoBtn = document.getElementById("undoBtn");
+  const redoBtn = document.getElementById("redoBtn");
+  const saveBtn = document.getElementById("saveBtn");
+  const clearBtn = document.getElementById("clearBtn");
+  const fullscreenBtn = document.getElementById("fullscreenBtn");
+  const customColor = document.getElementById("customColor");
+  const sizeButtons = [...document.querySelectorAll("#sizes [data-size]")];
+  const swatches = [...document.querySelectorAll("#palette [data-color]")];
+
+  let tool = "brush"; // brush | eraser | sticker
+  let color = "#1d2b27";
+  let size = 8;
+  let sticker = "⭐";
+  let drawing = false;
+  let last = null;
+  let dpr = Math.max(1, Math.min(2, window.devicePixelRatio || 1));
+  let undoStack = [];
+  let redoStack = [];
+
+  function setStatus() {
+    const name = tool === "eraser" ? "橡皮" : tool === "sticker" ? `贴纸 ${sticker}` : "笔刷";
+    status.textContent = `${name} · ${tool === "sticker" ? "点一下盖章" : size + "px"} · ${tool === "sticker" ? "贴纸模式" : color}`;
+  }
+
+  function fitCanvas(preserve = true) {
+    const rect = paper.getBoundingClientRect();
+    if (rect.width < 2 || rect.height < 2) return;
+    const w = Math.round(rect.width * dpr);
+    const h = Math.round(rect.height * dpr);
+    if (w === canvas.width && h === canvas.height) return;
+    let old = null;
+    if (preserve && canvas.width && canvas.height) {
+      old = document.createElement("canvas");
+      old.width = canvas.width;
+      old.height = canvas.height;
+      old.getContext("2d").drawImage(canvas, 0, 0);
+    }
+    canvas.width = w;
+    canvas.height = h;
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, w, h);
+    if (old) ctx.drawImage(old, 0, 0, w, h);
+    ctx.lineCap = "round";
+    ctx.lineJoin = "round";
+  }
+
+  function pointFrom(e) {
+    const rect = canvas.getBoundingClientRect();
+    return {
+      x: (e.clientX - rect.left) * (canvas.width / rect.width),
+      y: (e.clientY - rect.top) * (canvas.height / rect.height)
+    };
+  }
+
+  function snapshot() {
+    if (undoStack.length >= 15) undoStack.shift();
+    undoStack.push(canvas.toDataURL("image/png"));
+    redoStack = [];
+  }
+
+  function restore(url) {
+    const img = new Image();
+    img.onload = () => {
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+    };
+    img.src = url;
+  }
+
+  function undo() {
+    if (!undoStack.length) return;
+    redoStack.push(canvas.toDataURL("image/png"));
+    restore(undoStack.pop());
+    hint.classList.add("gone");
+  }
+
+  function redo() {
+    if (!redoStack.length) return;
+    undoStack.push(canvas.toDataURL("image/png"));
+    restore(redoStack.pop());
+    hint.classList.add("gone");
+  }
+
+  function paint(e) {
+    const p = pointFrom(e);
+    if (!last) last = p;
+    ctx.globalCompositeOperation = "source-over";
+    if (tool === "eraser") {
+      ctx.strokeStyle = "#ffffff";
+      ctx.lineWidth = size * 2 * dpr;
+    } else {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = size * dpr;
+    }
+    ctx.beginPath();
+    ctx.moveTo(last.x, last.y);
+    ctx.lineTo(p.x, p.y);
+    ctx.stroke();
+    last = p;
+  }
+
+  function stamp(e) {
+    const p = pointFrom(e);
+    ctx.globalCompositeOperation = "source-over";
+    ctx.font = `${Math.round(64 * dpr)}px "Apple Color Emoji","Segoe UI Emoji",sans-serif`;
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(sticker, p.x, p.y);
+  }
+
+  function start(e) {
+    if (e.button !== undefined && e.button !== 0) return;
+    e.preventDefault();
+    hint.classList.add("gone");
+    snapshot();
+    if (tool === "sticker") {
+      stamp(e);
+      return;
+    }
+    drawing = true;
+    last = pointFrom(e);
+    // draw a dot on tap
+    paint(e);
+    try { canvas.setPointerCapture?.(e.pointerId); } catch (err) {}
+  }
+
+  function move(e) {
+    if (!drawing) return;
+    e.preventDefault();
+    paint(e);
+  }
+
+  function end(e) {
+    if (!drawing) return;
+    drawing = false;
+    last = null;
+    try { canvas.releasePointerCapture?.(e.pointerId); } catch (err) {}
+  }
+
+  function setTool(next) {
+    tool = next;
+    brushTool.classList.toggle("active", next === "brush");
+    eraserTool.classList.toggle("active", next === "eraser");
+    document.querySelectorAll(".sticker").forEach((b) => b.classList.toggle("active", next === "sticker" && b.dataset.sticker === sticker));
+    canvas.style.cursor = next === "sticker" ? "copy" : "crosshair";
+    setStatus();
+  }
+
+  function setColor(c) {
+    color = c;
+    swatches.forEach((b) => b.classList.toggle("active", b.dataset.color.toLowerCase() === c.toLowerCase()));
+    if (tool === "eraser" || tool === "sticker") setTool("brush");
+    setStatus();
+  }
+
+  // events
+  canvas.addEventListener("pointerdown", start);
+  canvas.addEventListener("pointermove", move);
+  canvas.addEventListener("pointerup", end);
+  canvas.addEventListener("pointercancel", end);
+  canvas.addEventListener("pointerleave", end);
+
+  brushTool.addEventListener("click", () => setTool("brush"));
+  eraserTool.addEventListener("click", () => setTool("eraser"));
+  undoBtn.addEventListener("click", undo);
+  redoBtn.addEventListener("click", redo);
+
+  sizeButtons.forEach((b) => b.addEventListener("click", () => {
+    size = Number(b.dataset.size);
+    sizeButtons.forEach((x) => x.classList.toggle("active", x === b));
+    if (tool === "eraser") setTool("brush");
+    setStatus();
+  }));
+
+  swatches.forEach((b) => b.addEventListener("click", () => setColor(b.dataset.color)));
+  customColor.addEventListener("input", () => setColor(customColor.value));
+
+  document.querySelectorAll(".sticker").forEach((b) => b.addEventListener("click", () => {
+    sticker = b.dataset.sticker;
+    setTool("sticker");
+    setStatus();
+  }));
+
+  clearBtn.addEventListener("click", () => {
+    if (!confirm("要把整张画清空吗？")) return;
+    snapshot();
+    ctx.fillStyle = "#ffffff";
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    hint.classList.remove("gone");
+  });
+
+  saveBtn.addEventListener("click", () => {
+    canvas.toBlob((blob) => {
+      if (!blob) return;
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      const d = new Date();
+      const stamp = `${d.getFullYear()}${String(d.getMonth()+1).padStart(2,"0")}${String(d.getDate()).padStart(2,"0")}-${String(d.getHours()).padStart(2,"0")}${String(d.getMinutes()).padStart(2,"0")}`;
+      a.href = url;
+      a.download = `my-drawing-${stamp}.png`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1200);
+    }, "image/png");
+  });
+
+  fullscreenBtn.addEventListener("click", async () => {
+    const studio = document.getElementById("studio");
+    try {
+      if (!document.fullscreenElement) {
+        await studio.requestFullscreen();
+        fullscreenBtn.textContent = "退出全屏";
+      } else {
+        await document.exitFullscreen();
+        fullscreenBtn.textContent = "全屏";
+      }
+    } catch (e) {}
+    setTimeout(() => fitCanvas(true), 250);
+  });
+  document.addEventListener("fullscreenchange", () => {
+    fullscreenBtn.textContent = document.fullscreenElement ? "退出全屏" : "全屏";
+    setTimeout(() => fitCanvas(true), 250);
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "z") {
+      e.preventDefault();
+      if (e.shiftKey) redo(); else undo();
+    }
+  });
+
+  const ro = new ResizeObserver(() => fitCanvas(true));
+  ro.observe(paper);
+  requestAnimationFrame(() => fitCanvas(false));
+  setStatus();
+})();
+</script>
+</body>
+</html>

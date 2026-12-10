@@ -23,3 +23,4 @@ Live site: https://fishycx.top/
 - [Toolbox](tools/) — BMI, focus timer and quick links
 
 - [JSON Studio](json/) — format, validate and minify JSON locally
+- [DOODLE](draw/) — kid-friendly canvas drawing app
