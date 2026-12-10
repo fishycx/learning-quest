@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#f4f1e8" />
+<title>SQUEEZE · 图片压缩</title>
+<style>
+  :root{
+    --paper:#f4f1e8;--ink:#1d2b27;--muted:#6d7770;--dim:#9a9588;--line:#ddd5c5;
+    --card:#fffdf8;--teal:#2f6b4f;--lime:#9fbf5a;--orange:#d8794e;--gold:#d9a84e;
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:"SF Mono","JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;color:var(--ink);font-family:var(--font);line-height:1.7;background:
+    radial-gradient(900px 500px at 8% -8%,rgba(47,107,79,.10),transparent 62%),
+    radial-gradient(800px 500px at 100% 0%,rgba(216,121,78,.09),transparent 55%),
+    var(--paper);-webkit-font-smoothing:antialiased}
+  a{color:var(--teal)}
+  .wrap{max-width:1040px;margin:0 auto;padding:0 22px}
+  header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:20px 0;border-bottom:1px solid var(--line)}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+  .mark{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--teal);color:#f4f1e8;font:800 12px/1 var(--mono);letter-spacing:.04em}
+  .brand b{display:block;font:700 11px/1.1 var(--mono);letter-spacing:.15em}
+  .brand small{display:block;margin-top:3px;font-size:8px;color:var(--dim);letter-spacing:.1em}
+  nav{display:flex;gap:7px;flex-wrap:wrap}
+  nav a{font-size:10px;color:var(--muted);text-decoration:none;border:1px solid var(--line);background:rgba(255,253,248,.65);border-radius:999px;padding:6px 10px}
+  nav a:hover{color:var(--ink);border-color:#c7bdab}
+  .hero{padding:38px 0 22px;max-width:760px}
+  .kicker{font:9px/1.4 var(--mono);letter-spacing:.18em;color:var(--orange)}
+  h1{margin:12px 0 10px;font-size:clamp(38px,6vw,64px);line-height:1.05;letter-spacing:-.045em;font-weight:800}
+  h1 em{font-style:normal;color:var(--teal)}
+  .hero p{margin:0;color:#5e6b64;font-size:13px;line-height:1.85;max-width:610px}
+  .dropzone{border:1.5px dashed #bfc9b9;border-radius:18px;background:rgba(255,253,248,.72);padding:26px 20px;text-align:center;cursor:pointer;transition:.18s ease;margin:8px 0 12px}
+  .dropzone:hover,.dropzone.drag{border-color:var(--teal);background:#fffdf8;box-shadow:0 10px 28px rgba(40,50,40,.06)}
+  .dropzone b{display:block;font-size:16px;margin-bottom:3px}
+  .dropzone span{font-size:11px;color:var(--muted)}
+  .dropzone .hintline{display:block;margin-top:8px;font:9px/1.6 var(--mono);color:var(--dim)}
+  #fileInput{display:none}
+  .controls{display:flex;gap:9px;flex-wrap:wrap;align-items:flex-end;margin:12px 0 18px}
+  .control{flex:1;min-width:180px}
+  .control label{display:block;font:9px/1.4 var(--mono);color:var(--muted);letter-spacing:.05em;margin-bottom:5px}
+  select{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 9px;font-size:11px;outline:none}
+  .control select{width:100%}
+  .btn{border:0;border-radius:9px;padding:9px 13px;font-size:10.5px;font-weight:700;cursor:pointer;background:var(--teal);color:#f4f1e8}
+  .btn:hover{filter:brightness(1.06)}
+  .btn.ghost{background:transparent;color:var(--teal);border:1px solid #bfd0c8}
+  .btn.orange{background:var(--orange)}
+  .btn:disabled{opacity:.45;cursor:not-allowed;filter:none}
+  .summary{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;background:rgba(255,253,248,.75);border:1px solid var(--line);border-radius:12px;padding:10px 13px;margin:0 0 10px;font-size:11px;color:var(--muted)}
+  .summary b{color:var(--ink)}
+  .summary .save{color:var(--teal);font-weight:700}
+  .list{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
+  .item{display:grid;grid-template-columns:52px 1fr auto auto;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:13px;padding:9px 11px}
+  .thumb{width:52px;height:52px;border-radius:8px;object-fit:cover;background:#eee7da;display:block}
+  .item-main{min-width:0}
+  .item-name{display:block;font-size:11.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .item-meta{display:block;font:9px/1.5 var(--mono);color:var(--dim);margin-top:2px}
+  .item-status{font:9px/1.4 var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
+  .item-status.done{color:var(--teal)}
+  .item-status.error{color:#b5482d}
+  .item-actions{display:flex;gap:5px;align-items:center}
+  .item-actions a,.item-actions button{border:1px solid var(--line);background:#fbf8f1;color:var(--muted);border-radius:7px;padding:5px 7px;font:9px/1.4 var(--mono);text-decoration:none;cursor:pointer}
+  .item-actions a:hover,.item-actions button:hover{color:var(--teal);border-color:#b9cbbf}
+  .item-actions .remove{color:#a8552e}
+  .empty{color:var(--dim);font-size:11px;text-align:center;padding:20px}
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:8px 0 10px}
+  .note-card{border:1px solid var(--line);background:rgba(255,253,248,.6);border-radius:12px;padding:11px 12px;font-size:10px;color:var(--muted);line-height:1.65}
+  .note-card b{display:block;color:var(--ink);font-size:10.5px;margin-bottom:2px}
+  .footnote{font-size:9px;color:var(--dim);line-height:1.7;margin:9px 0 0}
+  footer{margin-top:22px;padding:16px 0 30px;border-top:1px solid var(--line);font-size:9px;color:var(--dim);line-height:1.8}
+  @media(max-width:760px){.notes{grid-template-columns:1fr}.item{grid-template-columns:46px 1fr}.thumb{width:46px;height:46px}.item-status{grid-column:2;text-align:left}.item-actions{grid-column:2;justify-content:flex-start}.controls .control{min-width:100%}.wrap{padding:0 14px}h1{font-size:42px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="../">
+      <div class="mark">SQ</div>
+      <div><b>SQUEEZE</b><small>图片压缩 · 本地处理</small></div>
+    </a>
+    <nav><a href="../qr/">二维码</a><a href="../tools/">工具箱</a><a href="../">首页</a></nav>
+  </header>
+
+  <section class="hero">
+    <span class="kicker">PNG · JPEG · WEBP</span>
+    <h1>让图片，<br><em>轻一点</em>。</h1>
+    <p>批量压缩 PNG / JPEG / WebP，保持原格式，尽量不掉画质。所有处理都在你的浏览器本地完成，不会上传图片。</p>
+  </section>
+
+  <div class="dropzone" id="dropzone" role="button" tabindex="0">
+    <b>拖入图片，或点击选择</b>
+    <span>支持 PNG / JPEG / WebP · 最多 20 张 · 单张 ≤ 25MB</span>
+    <span class="hintline">也可以直接 Cmd+V 粘贴截图</span>
+    <input id="fileInput" type="file" accept="image/png,image/jpeg,image/webp" multiple>
+  </div>
+
+  <div class="controls">
+    <div class="control">
+      <label for="level">压缩强度</label>
+      <select id="level">
+        <option value="light">轻度 · 画质优先</option>
+        <option value="recommended" selected>推荐 · 平衡</option>
+        <option value="strong">强力 · 体积优先</option>
+      </select>
+    </div>
+    <button class="btn ghost" id="recompress" type="button" disabled>用当前强度重压</button>
+    <button class="btn orange" id="downloadAll" type="button" disabled>下载全部 ZIP</button>
+    <button class="btn ghost" id="clearAll" type="button" disabled>清空</button>
+  </div>
+
+  <div class="summary" id="summary">
+    <span>还没有图片。选几张，看看能小多少。</span>
+  </div>
+
+  <div class="list" id="list">
+    <div class="empty">压缩结果会出现在这里</div>
+  </div>
+
+  <div class="notes">
+    <div class="note-card"><b>本地压缩</b>图片不会上传到服务器；刷新或关闭页面即释放。</div>
+    <div class="note-card"><b>PNG 会量化颜色</b>照片类 PNG 可能更小；图标/截图如果边缘变脏，换“轻度”或保留原图。</div>
+    <div class="note-card"><b>JPEG / WebP 会重编码</b>压缩会丢一点细节；需要印刷/归档时保留原图。</div>
+  </div>
+  <p class="footnote">基准：类似 TinyPNG 的思路。压缩结果取决于图片内容；如果压缩后反而更大，会保留原图。</p>
+
+  <footer>SQUEEZE · LEARNING QUEST。使用 UPNG.js（MIT）与 fflate（MIT）在本地处理图片。</footer>
+</div>
+
+<script src="pako.min.js"></script>
+<script src="UPNG.js"></script>
+<script src="fflate.js"></script>
+<script>
+(() => {
+  "use strict";
+
+  const MAX_FILES = 20;
+  const MAX_SIZE = 25 * 1024 * 1024;
+  const INPUT = document.getElementById("fileInput");
+  const DROP = document.getElementById("dropzone");
+  const LIST = document.getElementById("list");
+  const SUMMARY = document.getElementById("summary");
+  const LEVEL = document.getElementById("level");
+  const RECOMPRESS = document.getElementById("recompress");
+  const DOWNLOAD_ALL = document.getElementById("downloadAll");
+  const CLEAR_ALL = document.getElementById("clearAll");
+
+  const items = [];
+  let nextId = 1;
+  let busy = false;
+
+  const LEVELS = {
+    light: { quality: 0.9, colors: 256 },
+    recommended: { quality: 0.78, colors: 128 },
+    strong: { quality: 0.6, colors: 64 }
+  };
+
+  function bytes(n) {
+    if (n < 1024) return n + " B";
+    if (n < 1024 * 1024) return (n / 1024).toFixed(0) + " KB";
+    return (n / 1024 / 1024).toFixed(2) + " MB";
+  }
+
+  function formatFor(type) {
+    if (type === "image/png") return "PNG";
+    if (type === "image/jpeg") return "JPEG";
+    if (type === "image/webp") return "WebP";
+    return "图片";
+  }
+
+  function setSummary() {
+    if (!items.length) {
+      SUMMARY.innerHTML = "<span>还没有图片。选几张，看看能小多少。</span>";
+      return;
+    }
+    const done = items.filter((i) => i.status === "done" || i.status === "kept");
+    const orig = items.reduce((s, i) => s + i.origSize, 0);
+    const out = done.reduce((s, i) => s + (i.outSize || i.origSize), 0);
+    const saved = Math.max(0, orig - out);
+    const pct = orig ? (saved / orig * 100) : 0;
+    SUMMARY.innerHTML = `<span><b>${items.length}</b> 张 · 原始 ${bytes(orig)} → <b>${bytes(out)}</b></span><span class="save">省 ${bytes(saved)} · ${pct.toFixed(1)}%</span>`;
+    RECOMPRESS.disabled = !items.some((i) => i.status === "done" || i.status === "kept" || i.status === "error");
+    DOWNLOAD_ALL.disabled = !items.some((i) => i.blob);
+    CLEAR_ALL.disabled = !items.length;
+  }
+
+  function render() {
+    if (!items.length) {
+      LIST.innerHTML = '<div class="empty">压缩结果会出现在这里</div>';
+      setSummary();
+      return;
+    }
+    LIST.innerHTML = items.map((item) => {
+      const done = item.status === "done" || item.status === "kept";
+      const diff = done ? Math.max(0, item.origSize - item.outSize) : 0;
+      const pct = done && item.origSize ? (diff / item.origSize * 100) : 0;
+      let status = "";
+      if (item.status === "pending") status = '<span class="item-status">等待中</span>';
+      else if (item.status === "working") status = '<span class="item-status">压缩中…</span>';
+      else if (item.status === "done") status = `<span class="item-status done">−${pct.toFixed(0)}%</span>`;
+      else if (item.status === "kept") status = '<span class="item-status">已保留原图</span>';
+      else if (item.status === "error") status = `<span class="item-status error">${item.error || "失败"}</span>`;
+      return `<div class="item" data-id="${item.id}">
+        <img class="thumb" src="${item.preview}" alt="">
+        <div class="item-main">
+          <span class="item-name">${escapeHtml(item.name)}</span>
+          <span class="item-meta">${formatFor(item.file.type)} · ${bytes(item.origSize)}${done ? " → " + bytes(item.outSize) : ""}</span>
+        </div>
+        ${status}
+        <div class="item-actions">
+          ${done && item.blob ? `<a href="${item.downloadUrl}" download="${escapeHtml(item.outName)}">下载</a>` : ""}
+          <button class="remove" type="button" data-remove="${item.id}">移除</button>
+        </div>
+      </div>`;
+    }).join("");
+    LIST.querySelectorAll("[data-remove]").forEach((btn) => {
+      btn.addEventListener("click", () => removeItem(Number(btn.dataset.remove)));
+    });
+    setSummary();
+  }
+
+  function escapeHtml(s) {
+    return s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+  }
+
+  function outputName(name, type) {
+    const base = name.replace(/\.[^.]+$/, "");
+    let ext = "png";
+    if (type === "image/jpeg") ext = "jpg";
+    if (type === "image/webp") ext = "webp";
+    return `${base}-squeezed.${ext}`;
+  }
+
+  async function compressFile(file) {
+    const level = LEVELS[LEVEL.value] || LEVELS.recommended;
+    if (file.type === "image/png") {
+      const buf = await file.arrayBuffer();
+      const png = UPNG.decode(buf);
+      const frames = UPNG.toRGBA8(png);
+      const out = UPNG.encode(frames, png.width, png.height, level.colors);
+      return new Blob([out], { type: "image/png" });
+    }
+    if (file.type === "image/jpeg" || file.type === "image/webp") {
+      const bitmap = await createImageBitmap(file, { imageOrientation: "from-image" });
+      const canvas = document.createElement("canvas");
+      canvas.width = bitmap.width;
+      canvas.height = bitmap.height;
+      const ctx = canvas.getContext("2d");
+      ctx.drawImage(bitmap, 0, 0);
+      const mime = file.type === "image/webp" ? "image/webp" : "image/jpeg";
+      const blob = await new Promise((resolve) => canvas.toBlob(resolve, mime, level.quality));
+      bitmap.close?.();
+      if (!blob) throw new Error("编码失败");
+      return blob;
+    }
+    throw new Error("不支持的格式");
+  }
+
+  async function processQueue() {
+    if (busy) return;
+    busy = true;
+    while (true) {
+      const item = items.find((i) => i.status === "pending");
+      if (!item) break;
+      item.status = "working";
+      render();
+      try {
+        const out = await compressFile(item.file);
+        if (out.size < item.origSize) {
+          item.blob = out;
+          item.outSize = out.size;
+          item.outName = outputName(item.name, item.file.type);
+          item.downloadUrl = URL.createObjectURL(out);
+          item.status = "done";
+        } else {
+          item.blob = item.file;
+          item.outSize = item.origSize;
+          item.outName = item.name;
+          item.downloadUrl = URL.createObjectURL(item.file);
+          item.status = "kept";
+        }
+      } catch (err) {
+        item.status = "error";
+        item.error = err && err.message ? err.message : "失败";
+      }
+      render();
+    }
+    busy = false;
+  }
+
+  function addFiles(fileList) {
+    const incoming = [...fileList].filter((f) => ["image/png", "image/jpeg", "image/webp"].includes(f.type));
+    if (!incoming.length) {
+      SUMMARY.innerHTML = "<span>请选择 PNG / JPEG / WebP 图片。</span>";
+      return;
+    }
+    for (const file of incoming) {
+      if (items.length >= MAX_FILES) {
+        SUMMARY.innerHTML = `<span>最多 ${MAX_FILES} 张，已忽略后面的文件。</span>`;
+        break;
+      }
+      if (file.size > MAX_SIZE) {
+        SUMMARY.innerHTML = `<span>${escapeHtml(file.name)} 超过 25MB，已跳过。</span>`;
+        continue;
+      }
+      const item = {
+        id: nextId++,
+        file,
+        name: file.name || "image",
+        origSize: file.size,
+        preview: URL.createObjectURL(file),
+        status: "pending",
+        blob: null,
+        outSize: 0,
+        outName: "",
+        downloadUrl: ""
+      };
+      items.push(item);
+    }
+    render();
+    processQueue();
+  }
+
+  function removeItem(id) {
+    const idx = items.findIndex((i) => i.id === id);
+    if (idx < 0) return;
+    const item = items[idx];
+    URL.revokeObjectURL(item.preview);
+    if (item.downloadUrl) URL.revokeObjectURL(item.downloadUrl);
+    items.splice(idx, 1);
+    render();
+  }
+
+  function clearAll() {
+    for (const item of items) {
+      URL.revokeObjectURL(item.preview);
+      if (item.downloadUrl) URL.revokeObjectURL(item.downloadUrl);
+    }
+    items.length = 0;
+    render();
+  }
+
+  function recompress() {
+    for (const item of items) {
+      if (item.downloadUrl) URL.revokeObjectURL(item.downloadUrl);
+      item.status = "pending";
+      item.blob = null;
+      item.outSize = 0;
+      item.outName = "";
+      item.downloadUrl = "";
+    }
+    render();
+    processQueue();
+  }
+
+  async function downloadAll() {
+    const ready = items.filter((i) => i.blob);
+    if (!ready.length) return;
+    const files = {};
+    const used = new Set();
+    for (const item of ready) {
+      let name = item.outName || item.name;
+      let n = 1;
+      while (used.has(name)) {
+        const dot = name.lastIndexOf(".");
+        name = dot > 0 ? `${name.slice(0, dot)}-${n}${name.slice(dot)}` : `${name}-${n}`;
+        n++;
+      }
+      used.add(name);
+      files[name] = new Uint8Array(await item.blob.arrayBuffer());
+    }
+    const zipped = fflate.zipSync(files, { level: 6 });
+    const blob = new Blob([zipped], { type: "application/zip" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "squeezed-images.zip";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  // Events
+  DROP.addEventListener("click", () => INPUT.click());
+  DROP.addEventListener("keydown", (e) => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); INPUT.click(); } });
+  INPUT.addEventListener("change", () => { addFiles(INPUT.files); INPUT.value = ""; });
+  ["dragenter", "dragover"].forEach((ev) => DROP.addEventListener(ev, (e) => { e.preventDefault(); DROP.classList.add("drag"); }));
+  ["dragleave", "drop"].forEach((ev) => DROP.addEventListener(ev, (e) => { e.preventDefault(); DROP.classList.remove("drag"); }));
+  DROP.addEventListener("drop", (e) => { if (e.dataTransfer?.files?.length) addFiles(e.dataTransfer.files); });
+  window.addEventListener("paste", (e) => {
+    const files = [...(e.clipboardData?.files || [])];
+    if (files.length) addFiles(files);
+  });
+  RECOMPRESS.addEventListener("click", recompress);
+  DOWNLOAD_ALL.addEventListener("click", downloadAll);
+  CLEAR_ALL.addEventListener("click", clearAll);
+  LEVEL.addEventListener("change", () => { if (items.length) recompress(); });
+
+  render();
+})();
+</script>
+</body>
+</html>

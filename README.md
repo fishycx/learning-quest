@@ -15,3 +15,9 @@ Live site: https://fishycx.top/
 - The English tracker on this public site contains the plan, tracker and material list only.
 - BBC Learning English audio/transcripts are **not** included in this repository for copyright reasons; they are kept locally for personal study.
 - Built as plain HTML/CSS/JS; no build step.
+
+## Tools
+
+- [QR Studio](qr/) — local QR code generator (PNG/SVG)
+- [SQUEEZE](compress/) — local image compressor (PNG/JPEG/WebP)
+- [Toolbox](tools/) — BMI, focus timer and quick links
