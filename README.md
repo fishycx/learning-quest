@@ -21,3 +21,5 @@ Live site: https://fishycx.top/
 - [QR Studio](qr/) — local QR code generator (PNG/SVG)
 - [SQUEEZE](compress/) — local image compressor (PNG/JPEG/WebP)
 - [Toolbox](tools/) — BMI, focus timer and quick links
+
+- [JSON Studio](json/) — format, validate and minify JSON locally
