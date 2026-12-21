@@ -9,6 +9,12 @@ Four static growth projects in one hub, deployed with GitHub Pages:
 
 Live site: https://fishycx.top/
 
+Daily AI blog: https://fishycx.top/ai/ (built output lives in `ai/`)
+
+## AI 日课
+
+`ai/` is the built output of the standalone AI Daily blog. The homepage has a dedicated entry and the top navigation links to it. Do not edit files inside `ai/` by hand; build from the blog source and copy the generated `dist/` there.
+
 ## Notes
 
 - All progress is stored in each app's browser `localStorage`; there is no backend.

@@ -4,7 +4,7 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <meta name="theme-color" content="#0b0f14" />
-<meta name="description" content="LEARNING QUEST：四个成长世界，一个入口。React Native、Blender、英语 10×8 与 12 周轻减脂的闯关与打卡。" />
+<meta name="description" content="LEARNING QUEST：四个成长世界，一个入口。React Native、Blender、英语 10×8、12 周轻减脂，还有每天更新的 AI 日课。" />
 <title>LEARNING QUEST · 四个成长世界</title>
 <style>
   :root{
@@ -97,6 +97,15 @@
   .aigc-band-copy p{margin:0;color:#a9b4ae;font-size:11px;line-height:1.7;max-width:650px}
   .aigc-band-link{display:inline-block;margin-top:5px;color:#ffd18a;font-size:10px}
   .aigc-band-arrow{font:9px/1.4 var(--mono);color:#ffd18a;letter-spacing:.06em;white-space:nowrap}
+  .pill--daily{color:#ffd8a5;border-color:rgba(255,138,61,.36);background:rgba(255,138,61,.08)}
+  .pill--daily:hover{color:#fff;border-color:rgba(255,138,61,.68);background:rgba(255,138,61,.14)}
+  .daily-band{border-color:rgba(255,138,61,.36);background:linear-gradient(110deg,rgba(255,138,61,.14),rgba(74,168,255,.05))}
+  .daily-band:hover{border-color:rgba(255,138,61,.66)}
+  .daily-mini-cover{width:76px;height:100px;border-radius:4px;background:#f4efe3;color:#1a1815;padding:9px 8px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:5px 5px 0 rgba(0,0,0,.18);position:relative;overflow:hidden}
+  .daily-mini-cover::after{content:"";position:absolute;right:7px;top:9px;width:9px;height:9px;border-radius:50%;background:#ef4b22}
+  .daily-mini-cover span{font:6px/1.3 var(--mono);letter-spacing:.12em;color:#756d5f}
+  .daily-mini-cover b{font-family:"Songti SC","STSong",serif;font-size:19px;line-height:1.08;letter-spacing:.02em}
+  .daily-mini-cover i{font:6px/1.3 var(--mono);font-style:normal;color:#756d5f;border-top:1px solid rgba(26,24,21,.18);padding-top:4px}
   .tool-cta{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;text-decoration:none;margin:0 0 16px;padding:18px 20px;border:1px solid rgba(231,184,92,.28);border-radius:18px;background:linear-gradient(110deg,rgba(231,184,92,.10),rgba(74,168,255,.06));transition:transform .2s ease,border-color .2s ease}
   .tool-cta:hover{transform:translateY(-2px);border-color:rgba(231,184,92,.55)}
   .tool-cta .kicker{color:#ffc08a}
@@ -110,7 +119,7 @@
   .fade{animation:fade .6s ease both}
   @keyframes fade{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   @media(max-width:900px){.cards{grid-template-columns:1fr}.hero{padding-top:38px}h1{font-size:clamp(38px,9vw,58px)}.shot{aspect-ratio:16/9}}
-  @media(max-width:600px){.aigc-band{grid-template-columns:72px 1fr;padding:11px}.aigc-mini-cover{width:64px;height:86px}.aigc-band-arrow{display:none}.aigc-band-copy h2{font-size:18px}.aigc-band-copy p{font-size:10px}.wrap{padding:0 14px}header{padding:16px 0}.head-right{display:none}.hero{padding:28px 0 24px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}.stats b{font-size:21px}.cards{padding-top:8px}.note{margin-bottom:30px}}
+  @media(max-width:600px){.aigc-band{grid-template-columns:72px 1fr;padding:11px}.aigc-mini-cover,.daily-mini-cover{width:64px;height:86px}.aigc-band-arrow{display:none}.aigc-band-copy h2{font-size:18px}.aigc-band-copy p{font-size:10px}.wrap{padding:0 14px}header{padding:16px 0}.head-right{display:none}.hero{padding:28px 0 24px}.stats{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}.stats b{font-size:21px}.cards{padding-top:8px}.note{margin-bottom:30px}}
   @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -128,6 +137,7 @@
       <a class="pill" href="json/">JSON</a>
       <a class="pill" href="draw/">画画</a>
       <a class="pill" href="aigc/">AIGC</a>
+      <a class="pill pill--daily" href="ai/">AI 日课</a>
       <a class="pill" href="tools/">工具箱</a>
       <a class="pill" href="#about">说明</a>
     </div>
@@ -144,6 +154,21 @@
       <div><b>1</b><span>入口</span></div>
     </div>
   </section>
+
+  <a class="aigc-band daily-band" href="ai/">
+    <div class="daily-mini-cover">
+      <span>AI DAILY</span>
+      <b>AI<br>日课</b>
+      <i>每日 07:30</i>
+    </div>
+    <div class="aigc-band-copy">
+      <span class="kicker">DAILY AI · 每日更新</span>
+      <h2>AI 日课</h2>
+      <p>每天一个 AI 实战笔记：一个概念、一个例子、一个马上能做的动作。创刊号已更新，30 天选题库同步开放。</p>
+      <span class="aigc-band-link">进入日课 →</span>
+    </div>
+    <span class="aigc-band-arrow">READ →</span>
+  </a>
 
   <a class="aigc-band" href="aigc/">
     <div class="aigc-mini-cover"><span>AIGC</span><b>直播修仙<br>初体验</b></div>
