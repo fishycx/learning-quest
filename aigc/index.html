@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>访问验证 · fishycx.top</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% 22%,#16363b,#101b28 52%,#0b121d);color:#f0f5fd;font:16px/1.6 system-ui,"PingFang SC",sans-serif;min-height:100vh;min-height:100dvh;display:grid;place-items:center;padding:20px;color-scheme:dark}
+main{width:min(100%,400px);min-width:0;border:1px solid #354a5a;border-radius:22px;background:#162333;padding:clamp(22px,6vw,36px);box-shadow:0 22px 70px #0004}
+header{display:flex;gap:10px;align-items:center;color:#b7f36d;letter-spacing:.12em;font:700 13px monospace}
+h1{font-size:28px;margin:26px 0 18px}
+input,button{width:100%;font:inherit;padding:13px 15px;border-radius:11px;border:1px solid #486075}
+input{background:#0e1928;color:white}
+button{cursor:pointer;background:#b7f36d;color:#142310;font-weight:700;margin-top:14px;border:0}
+button:disabled{opacity:.65}button:hover{background:#cafa95}
+:focus-visible{outline:2px solid #b7f36d;outline-offset:3px}
+p{font-size:14px;min-height:1.6em;margin:10px 0 0;color:#ffb4ab}
+small{color:#adc0d1}
+</style>
+</head>
+<body>
+<main>
+<header><svg width="20" height="22" viewBox="0 0 20 22" stroke="currentColor" stroke-width="1.7" fill="none" aria-hidden="true"><rect x="2" y="9" width="16" height="12" rx="3"/><path d="M5 9V6a5 5 0 0 1 10 0v3M10 14v3"/></svg>FISHYCX.TOP</header>
+<form>
+<h1><label for="phrase">请输入访问暗号</label></h1>
+<input id="phrase" type="password" autocomplete="off" placeholder="输入暗号" required maxlength="128" aria-describedby="error" autofocus>
+<button type="submit" disabled>验证并进入</button>
+<p id="error" role="alert"></p>
+<small>验证后可在当前标签页内访问全站。</small>
+</form>
+<noscript>请启用 JavaScript 后访问。</noscript>
+</main>
+<script>
+(() => {
+  const form = document.querySelector('form');
+  const input = document.querySelector('#phrase');
+  const error = document.querySelector('#error');
+  const button = form.querySelector('button');
+  const slot = 'fishycx.access.v2';
+  const bytes = str => Uint8Array.from(atob(str), c => c.charCodeAt(0));
+  const enc = new TextEncoder();
+  const cached = () => { try { return sessionStorage.getItem(slot); } catch { return null; } };
+  function clear() { try { sessionStorage.removeItem(slot); } catch {} }
+  function fail(message) {
+    button.disabled = false;
+    error.textContent = message;
+    input.focus();
+    input.select();
+  }
+  async function openPage(raw) {
+    const key = await crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+    async function decrypt(data, path) {
+      return crypto.subtle.decrypt({name:'AES-GCM',iv:data.slice(0,12),additionalData:enc.encode(path)},key,data.slice(12));
+    }
+    const source = await decrypt(bytes('Gq1vZ+LX6LIudSt4/krd6AAQqhUktcQibQj5XZtYmVCKpTgcwMJ35cWhOARDDOysq5aYj2DrkTZ4IfUqjcrnNwm9AN491rpth0wIKab1GgzawX/tDQjRLltzYnQcxUB9APsNjjBGmvmE25IciCDwEPjRR0a+4PqODassrExY1RcHVvtvF+0N7X+Z899Zy3d99CA2ZQfc2IZGn7DQ85y3+Y4SM86qhUcWqLt10uB9/fcLbxnssNJXnYICmlBvm4eHuvTZFhy3HEg+jBlxUGDDsphNerCtyfZOot9oDHploPXT4TRzAzVTVqPGGo3W8QystTv2j6Mkh1AWm9IDfMwBiYex+xQCw67xfr0bS+Y/pKv86X9NoshVBPDLd7Iv7oWOW7V382OQg9N1TcHvQAIyU+b3vleBBPTKtbT3IWNzPOtun7n4oNJD1JKv2n/kkbD9bD2w0CtyzeaMbxAU8edj+LPV9Y7HtOsKPDScR4aDWmsA4K0YzCCdR7QDEHsVDn+IVVs9fcTSXyaKvdxotpoQwb4hyqVppa2q/V9h2BrAM1Rq4S1M6gMI6UfhWlzbZLEjaQEeYlXKu2zZ4GwR8vv5NurgaRWINg68EVjyEfSPJCcwGGGPA2Pdwa7v/4Dg8cbiZUDifkuwvb/7f5QIgYR7Wty5CLDUSTEZqjqf0AJiFfS7UE/JRAp6pL2+sduEj40nZ+PPujZlSoAtesR4g0rpB7Bnac+FopsZmZSgNIkDIDXhqlg6mkK9+ww2kIWQP5u242nZ5Tdi93P5uxM0Gd5YHWjplOw9FEsDFDi0rEk2+wMgGbTd6idhp2/Zs9MGtvVDieKJEtcal/NxK7RgUSn5C0jEK/bnmacZSuB2OvfOb1QaqQl5cuTCD6rTEzWyHccOJLcpeG/rYi9lK8YJ4TsKQN5nWpJ+qxjwAreygtlKRFxKLjbY1o9KdQutfThaqS0bjAtpg5A1GsHQcCPilnj7bFyDpUrWiUYpkorRFdeRGkDsw2KlVs8UPQOQZsYWljbffMU3HAENJGw1O57PTHpLb+OsC9XC9ZNVK11LJEk0Mk8buUlTxaBSKf9FsTH7Ono1M4MGCOKZLvz6iPNi22RkVuNPcpIIkFQ1JeqF9qDJR/QonnxWCTo32PRbYF5nb6UQzF7AZQnlQMMhlX0/KXLk1lTHbALqoUhon5ZoHJfWcQjaWHV9GQU+KIwyoSzPvwQb5P9tICIgBrJSCSwWnyqn5E25xwVM'),"/aigc/index.html");
+    const token = btoa(String.fromCharCode(...raw));
+    let remembered = false;
+    try { sessionStorage.setItem(slot,token); remembered = true; } catch {}
+    document.open();
+    document.write(new TextDecoder().decode(source));
+    document.close();
+    if (document.readyState==='loading') {
+      await new Promise(resolve=>document.addEventListener('DOMContentLoaded',resolve,{once:true}));
+    }
+    addEventListener('pageshow', e => {
+      if (e.persisted && remembered && cached() !== token) location.reload();
+    });
+    const lock = document.createElement('button');
+    lock.textContent = '重新锁定';
+    lock.type = 'button';
+    lock.style.cssText='all:initial;position:fixed;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:2147483000;cursor:pointer;font:12px system-ui;color:#ecf4fc;background:#172536;border:1px solid #50627a;border-radius:20px;padding:7px 12px';
+    lock.onclick = () => { clear(); location.reload(); };
+    document.body.append(lock);
+    for (const player of document.querySelectorAll('audio[data-private-audio]')) {
+      const path = player.dataset.privateAudio;
+      const links = [...document.links].filter(a => a.pathname===path);
+      for(const a of links) a.removeAttribute('href');
+      try {
+        const res = await fetch(path);
+        if (!res.ok) throw Error('Audio unavailable');
+        const data = await decrypt(new Uint8Array(await res.arrayBuffer()),path);
+        const src = URL.createObjectURL(new Blob([data],{type:'audio/mpeg'}));
+        player.src=src;
+        for(const a of links) { a.href=src; a.download=path.split('/').pop(); }
+      } catch {
+        player.replaceWith('音频加载失败，请刷新后重试。');
+      }
+    }
+  }
+  form.onsubmit = async e => {
+    e.preventDefault();
+    if (button.disabled) return;
+    button.disabled = true;
+    error.textContent = '';
+    try {
+      const material = await crypto.subtle.importKey('raw',enc.encode(input.value),'PBKDF2',false,['deriveBits']);
+      const raw = await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:bytes('TPLD3FYYBnBjUbrZg8xKcQ=='),iterations:600000},material,256);
+      await openPage(new Uint8Array(raw));
+    } catch { fail('暗号不正确，请重新输入。'); }
+  };
+  input.oninput=()=>{error.textContent='';};
+  if (!window.crypto?.subtle) { error.textContent='请使用支持安全连接的浏览器，通过 HTTPS 访问。'; return; }
+  addEventListener('DOMContentLoaded', () => {
+  const previous=cached();
+  if (previous) openPage(bytes(previous)).catch(()=>{clear();fail('请重新验证。');});
+  else button.disabled=false;
+  }, {once:true});
+})();
+</script>
+</body>
+</html>
